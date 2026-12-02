@@ -417,7 +417,46 @@ function D(n) {
 function G(n, t) {
 	return "function" == typeof t ? t(n) : t;
 }
-var LICITE = "================================================================================\nTHIRD-PARTY SOFTWARE NOTICES AND LICENSES\n================================================================================\n\nThis software incorporates components from the following third-party software:\n\n--------------------------------------------------------------------------------\npreact v11.2.0 (https://preactjs.com)\n--------------------------------------------------------------------------------\nThe MIT License (MIT)\n\nCopyright (c) 2015-present Jason Miller\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.";
+var LICITE = `================================================================================
+THIRD-PARTY SOFTWARE NOTICES AND LICENSES
+================================================================================
+
+This software incorporates components from the following third-party software.
+Shared license texts are consolidated in the LICENSE TEXTS section below.
+
+--------------------------------------------------------------------------------
+COMPONENTS
+--------------------------------------------------------------------------------
+
+preact v11.2.0 (https://preactjs.com)
+  License: MIT [License #1]
+  Copyright (c) 2015-present Jason Miller
+
+================================================================================
+LICENSE TEXTS
+================================================================================
+
+--------------------------------------------------------------------------------
+[License #1] MIT
+Applies to: preact v11.2.0
+--------------------------------------------------------------------------------
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.`;
 var f = Symbol.for("pv");
 var o = 0;
 Array.isArray;
@@ -442,13 +481,12 @@ function a(t, e, n$1, u, a, i) {
 	};
 	return (a || i) && (s.__source = a, s.__self = i), n.vnode && n.vnode(s), s;
 }
-var buildMitSa = (year, holder) => {
-	return `================================================================================
+var buildMitSa = (year, holder) => `================================================================================
 MIT-SA LICENSE
 SPDX-License-Identifier: LicenseRef-MIT-SA
 ================================================================================
 
-The MIT License - Self-Applying Variant (MIT-SA) - v0.43-draft
+The MIT License - Self-Applying Variant (MIT-SA) - v0.44-draft
 The author disclaims copyright to this license text.
 
 Copyright (c) ${year} ${holder}
@@ -477,21 +515,21 @@ place of this License.
 In either case, no conflicting license notices may be added.
 
 Permitted Processing & Reverse Engineering:
-Licensors, contributors, and distributors may optimize, strip, obfuscate, or
-encrypt the Software. No licensor, contributor, or distributor may impose any
-contract, terms of service, or technical measure restricting its inspection,
-decompilation, disassembly, or reverse engineering. All licensors, contributors,
-and distributors hereby authorize recipients to circumvent or decrypt any such
-measure, waive all claims under DMCA Section 1201 or equivalent statutes, and
-grant an irrevocable covenant not to sue for exercising these rights.
+Any licensor, contributor, or distributor may optimize, strip, obfuscate, or
+encrypt the Software, but may not impose any contractual or legal restriction
+on its inspection, decompilation, disassembly, or reverse engineering. Each
+hereby authorizes recipients to circumvent or decrypt any technical measure
+applied to the Software, waives all claims under DMCA Section 1201 or
+equivalent statutes, and grants an irrevocable covenant not to sue for
+exercising these rights.
 
 Network Distribution & Self-Hosting:
 Providing any functionality of the Software over a network constitutes
-distribution under this License. In such case, and only while providing
-such functionality, a copy of the Software sufficient for functionally
-equivalent local execution or self-hosting—whether in source, intermediate,
-or executable binary form—must be made freely accessible over that network
-to all users under this License, without requiring reproduction of the
+distribution under this License. In such case, and only while doing so, a copy
+of the Software sufficient for functionally equivalent local execution or
+self-hosting—whether in source, intermediate, or executable binary form—must be
+made freely accessible under this License over that network to all users to
+whom such functionality is provided, without requiring reproduction of the
 production environment. This requirement applies only to the Software itself,
 and extends to no separate systems, processes, or services. No support or
 documentation is required.
@@ -511,11 +549,10 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.`;
-};
-function renderLicense(name, year, holder, text) {
-	const content = `${text}\n\n${LICITE}`;
+var makeLicense = (name, build) => ({ year, holder }) => {
+	const text = build(year, holder);
 	return  a("footer", {
-		className: "license",
+		class: "license",
 		children:  a("details", { children: [ a("summary", { children: [
 			"This file: Copyright © ",
 			year,
@@ -523,12 +560,10 @@ function renderLicense(name, year, holder, text) {
 			holder,
 			" · ",
 			name
-		] }),  a("pre", { children: content })] })
+		] }),  a("pre", { children: LICITE ? `${text}\n\n${LICITE}` : text })] })
 	});
-}
-function LicenseMitSa({ year, holder }) {
-	return renderLicense("MIT-SA License", year, holder, buildMitSa(year, holder));
-}
+};
+var LicenseMitSa = makeLicense("MIT-SA License", buildMitSa);
 var DEFAULT_SPECS = {
 	ic: 37.2,
 	airAttack: 54,
@@ -539,57 +574,73 @@ var DEFAULT_SPECS = {
 	nightPenalty: -.2
 };
 var SPEC_FIELDS = [
-	{
-		key: "ic",
-		label: "Industrial Cost (IC)",
-		step: 1
-	},
-	{
-		key: "airAttack",
-		label: "Air Attack",
-		step: 1
-	},
-	{
-		key: "airDefense",
-		label: "Air Defense",
-		step: 1
-	},
-	{
-		key: "agility",
-		label: "Agility",
-		step: 1
-	},
-	{
-		key: "speed",
-		label: "Max Speed (km/h)",
-		step: 1
-	},
-	{
-		key: "reliability",
-		label: "Reliability",
-		step: .005
-	},
-	{
-		key: "nightPenalty",
-		label: "Night Penalty Mod",
-		step: .1
-	}
+	[
+		"ic",
+		"Industrial Cost (IC)",
+		1
+	],
+	[
+		"airAttack",
+		"Air Attack",
+		1
+	],
+	[
+		"airDefense",
+		"Air Defense",
+		1
+	],
+	[
+		"agility",
+		"Agility",
+		1
+	],
+	[
+		"speed",
+		"Max Speed (km/h)",
+		1
+	],
+	[
+		"reliability",
+		"Reliability",
+		.005
+	],
+	[
+		"nightPenalty",
+		"Night Penalty Mod",
+		.1
+	]
+];
+var PLANE_META = [{
+	side: "f1",
+	name: "Sovereign Libre Wing",
+	role: "FORCE 1 · FRIENDLY",
+	vs: "vs F2",
+	color: "#38bdf8",
+	hero: "hero-blue"
+}, {
+	side: "f2",
+	name: "Proprietary Drone Swarm",
+	role: "FORCE 2 · HOSTILE",
+	vs: "vs F1",
+	color: "#f472b6",
+	hero: "hero-magenta"
+}];
+var MANIFESTO = [
+	["I. THE VELOCITY OF SOVEREIGN CODE", "Proprietary blobs are dead weight in the combustion chamber. We burn the unfree binaries with pure aviation kerosene! Our source code is open to the gale, modified in flight, unconstrained by remote kill-switches!"],
+	["II. DOWN WITH CLOSED TELEMETRY TRAPS", "The adversary pilots machines shackled by non-disclosure agreements and predatory subscription licenses. When their proprietary servers fail, their wings stall in mid-air!"],
+	["III. ABSOLUTE AERONAUTIC FREEDOM", "Courage, audacity, and infinite compilation! The skies belong to those who audit their own guidance kernels! Zero telemetry, zero digital locks, maximum G-force!"]
 ];
 var BASE_FORCE_IC = 18250;
 var TICKER_TEXT = "★ NOTICE: PROPRIETARY AIRFRAMES EMBED MALWARE TELEMETRY AND USER-SUBJUGATING RESTRICTIONS ★ PRESERVE THE FOUR ESSENTIAL FREEDOMS IN HIGH-ALTITUDE COMBAT ★ MATHEMATICAL PROOF CONFIRMS THE ETHICAL AND STRATEGIC SUPERIORITY OF USER-LIBERATED AVIONICS ★ RESIST CLOSED-BLOB FLIGHT CONTROL BINARIES ★ COPYLEFT AIR WINGS SHALL PREVAIL ★";
 var clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
-var getEffectiveIC = (p) => p.ic * (1 + (1 - p.reliability) * .3872);
-var getTrainingIC = (p) => p.ic * (1 + (1 - p.reliability) * .0563);
-var getDayNightEff = (p, isNightOnly) => ((isNightOnly ? 0 : 1) + (1 - .5 * (1 + p.nightPenalty))) / 2;
-function calcKillEfficiency(att, def, isNightOnly) {
-	const attEffIC = Math.max(1e-4, getEffectiveIC(att));
-	const defEffIC = Math.max(1e-4, getEffectiveIC(def));
-	const dBase = .2 * (att.airAttack / attEffIC);
-	const dAgil = -.45 * Math.max(Math.min(def.agility / Math.max(1e-4, att.agility), 4) - 1, 0);
-	const dRels = .65 * Math.max(Math.min(att.speed / Math.max(1e-4, def.speed), 3.5) - 1, 0);
+var effectiveIC = (p) => p.ic * (1 + (1 - p.reliability) * .3872);
+var dayNightEff = (p, isNightOnly) => ((isNightOnly ? 0 : 1) + (1 - .5 * (1 + p.nightPenalty))) / 2;
+function calcKillEff(att, def, isNightOnly) {
+	const dAgil = -.45 * (clamp(def.agility / Math.max(1e-4, att.agility), 1, 4) - 1);
+	const dRels = .65 * (clamp(att.speed / Math.max(1e-4, def.speed), 1, 3.5) - 1);
 	const dAbss = att.speed > def.speed ? .025 * Math.min(att.speed / 100, 8) : 0;
 	return {
-		eff: Math.max(0, dBase * (1 + dAgil + dRels + dAbss) * .01 * (defEffIC / Math.max(1e-4, def.airDefense)) * getDayNightEff(att, isNightOnly)),
+		eff: Math.max(0, .2 * (att.airAttack / Math.max(1e-4, effectiveIC(att))) * (1 + dAgil + dRels + dAbss) * .01 * (Math.max(1e-4, effectiveIC(def)) / Math.max(1e-4, def.airDefense)) * dayNightEff(att, isNightOnly)),
 		dAgil,
 		dRels,
 		dAbss
@@ -598,262 +649,144 @@ function calcKillEfficiency(att, def, isNightOnly) {
 var PAGE_CSS = `
 .hoi4-page { max-width: 1100px; margin: 1.5rem auto 4rem; padding: 0 1rem; color: #e0f2fe; }
 .hoi4-page h1 { font-size: 1.8rem; color: #38bdf8; margin: 0.3rem 0; text-shadow: 0 0 15px rgba(56,189,248,0.3); }
-.hoi4-page .badge-tag { display: inline-block; font-size: 0.7rem; font-weight: 700; letter-spacing: 1px; padding: 0.15rem 0.5rem; border-radius: 4px; background: rgba(14,165,233,0.15); color: #38bdf8; border: 1px solid rgba(56,189,248,0.3); }
-.hoi4-page .ticker-wrapper { overflow: hidden; background: #031326; border: 1px solid #0284c7; box-shadow: inset 0 0 8px rgba(2,132,199,0.3); margin: 1rem 0; padding: 0.4rem 0; white-space: nowrap; display: flex; }
-.hoi4-page .ticker-track { display: inline-flex; white-space: nowrap; animation: h-ticker 32s linear infinite; }
-.hoi4-page .ticker-track span { font-family: monospace; font-size: 0.8rem; font-weight: 600; color: #38bdf8; padding-right: 3rem; }
-.hoi4-page .toggle-container { display: inline-flex; align-items: center; gap: 0.6rem; background: #0f2744; padding: 0.35rem 0.9rem; border-radius: 20px; border: 1px solid #0284c7; margin: 0.8rem 0; }
-.hoi4-page .airframes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.25rem; margin-bottom: 2rem; align-items: stretch; }
-.hoi4-page .plane-card { background: #0c1a2e; border-radius: 10px; padding: 1.25rem; display: flex; flex-direction: column; }
-.hoi4-page .f1-card { border: 1px solid #2563eb; box-shadow: 0 0 15px rgba(37,99,235,0.15); }
-.hoi4-page .f2-card { border: 1px solid #c084fc; box-shadow: 0 0 15px rgba(192,132,252,0.15); }
-.hoi4-page .card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 0.6rem; min-height: 56px; }
-.hoi4-page .card-header h2 { font-size: 1.2rem; margin: 0.25rem 0 0; line-height: 1.3; }
-.hoi4-page .side-badge { font-size: 0.65rem; font-weight: 700; padding: 0.1rem 0.4rem; border-radius: 4px; }
-.hoi4-page .f1-badge { background: rgba(37,99,235,0.2); color: #60a5fa; border: 1px solid #2563eb; }
-.hoi4-page .f2-badge { background: rgba(192,132,252,0.2); color: #e879f9; border: 1px solid #c084fc; }
-.hoi4-page .specs-form { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.6rem; margin-bottom: 1.2rem; }
-.hoi4-page .input-group { display: flex; flex-direction: column; text-align: left; }
-.hoi4-page .input-group.span-full { grid-column: 1 / -1; }
-.hoi4-page .input-group label { font-size: 0.72rem; color: #94a3b8; margin-bottom: 0.2rem; font-weight: 500; }
-.hoi4-page .input-group input { background: #081220; border: 1px solid #1e3a5f; border-radius: 5px; padding: 0.4rem 0.6rem; color: #f0f9ff; font-size: 0.88rem; outline: none; transition: border-color 0.15s, box-shadow 0.15s; font-family: ui-monospace, monospace; }
-.hoi4-page .input-group input:focus { border-color: #38bdf8; box-shadow: 0 0 0 1px #38bdf8; }
-.hoi4-page .input-group input::-webkit-outer-spin-button, .hoi4-page .input-group input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
-.hoi4-page .input-group input[type=number] { -moz-appearance: textfield; }
-.hoi4-page .metrics-panel { display: flex; flex-direction: column; gap: 0.55rem; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 0.8rem; margin-top: auto; }
-.hoi4-page .metric-row { display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; }
-.hoi4-page .metric-label { color: #94a3b8; font-size: 0.8rem; }
-.hoi4-page .metric-val { font-weight: 700; font-size: 0.95rem; color: #f8fafc; font-family: ui-monospace, monospace; }
-.hoi4-page .metric-subcard { background: rgba(3,19,38,0.5); border-radius: 6px; padding: 0.45rem 0.65rem; border: 1px solid rgba(255,255,255,0.06); }
-.hoi4-page .metric-chips { display: flex; justify-content: flex-end; gap: 0.4rem; margin-top: 0.25rem; font-family: ui-monospace, monospace; font-size: 0.68rem; color: #64748b; }
-.hoi4-page .metric-chip { background: rgba(255,255,255,0.04); padding: 0.1rem 0.35rem; border-radius: 3px; border: 1px solid rgba(255,255,255,0.05); }
-.hoi4-page .metric-chip b { color: #94a3b8; font-weight: 600; margin-right: 0.25rem; }
-.hoi4-page .benchmark-hero { margin-top: 0.4rem; padding: 0.75rem 1rem; border-radius: 8px; text-align: center; }
-.hoi4-page .hero-blue { background: linear-gradient(135deg, rgba(30,58,138,0.28), rgba(15,23,42,0.8)); border: 1px solid rgba(37,99,235,0.6); }
-.hoi4-page .hero-magenta { background: linear-gradient(135deg, rgba(112,26,117,0.25), rgba(15,23,42,0.8)); border: 1px solid rgba(192,132,252,0.6); }
-.hoi4-page .hero-blue .hero-value { color: #60a5fa; }
-.hoi4-page .hero-magenta .hero-value { color: #f472b6; }
-.hoi4-page .hero-value { font-size: 1.85rem; font-weight: 800; font-family: ui-monospace, monospace; line-height: 1.1; margin-top: 0.15rem; }
-.hoi4-page .hero-tag { font-size: 0.62rem; font-weight: 800; letter-spacing: 1.2px; color: #94a3b8; }
-.hoi4-page .hero-label { font-size: 0.8rem; font-weight: 600; color: #cbd5e1; margin-top: 0.1rem; }
-.hoi4-page .simulator-section { background: #0c1a2e; border: 1px solid #0284c7; border-radius: 10px; padding: 1.5rem; margin-bottom: 2rem; }
-.hoi4-page .n-controls-card { background: #071322; border: 1px solid #1e3a5f; border-radius: 6px; padding: 1rem; margin-bottom: 1.2rem; }
-.hoi4-page .slider-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.8rem; }
-.hoi4-page .n-badge { margin-left: 0.5rem; font-size: 1rem; font-weight: 800; color: #38bdf8; background: rgba(56,189,248,0.15); padding: 0.1rem 0.4rem; border-radius: 4px; border: 1px solid #0284c7; }
-.hoi4-page .slider-row { display: flex; align-items: center; gap: 0.8rem; }
-.hoi4-page .multiplier-slider { flex: 1; accent-color: #0284c7; cursor: pointer; }
-.hoi4-page .n-note { font-size: 0.75rem; color: #64748b; margin-top: 0.5rem; text-align: center; }
-.hoi4-page .warning-banner { background: rgba(180,83,9,0.2); border: 2px dashed #f59e0b; border-radius: 6px; padding: 0.9rem 1rem; margin-bottom: 1.2rem; display: flex; gap: 0.8rem; text-align: left; }
-.hoi4-page .warning-banner h3 { margin: 0 0 0.2rem 0; font-size: 0.95rem; color: #fbbf24; }
-.hoi4-page .warning-banner p { margin: 0 0 0.5rem 0; font-size: 0.82rem; color: #fed7aa; line-height: 1.4; }
-.hoi4-page .sim-dashboard { background: #071322; border-radius: 6px; border: 1px solid #1e3a5f; padding: 1.2rem; margin-bottom: 1.2rem; }
-.hoi4-page .dashboard-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.8rem; margin-bottom: 1.2rem; }
-.hoi4-page .kpi-card { background: #0b1c33; border: 1px solid #1e3a5f; border-radius: 6px; padding: 0.8rem; display: flex; flex-direction: column; align-items: center; }
-.hoi4-page .kpi-label { font-size: 0.7rem; font-weight: 700; color: #94a3b8; text-transform: uppercase; margin-bottom: 0.2rem; }
-.hoi4-page .kpi-value { font-size: 1.3rem; font-weight: 800; color: #f8fafc; }
-.hoi4-page .kpi-split { display: flex; gap: 0.5rem; align-items: center; font-size: 1.1rem; font-weight: 800; }
-.hoi4-page .text-f1 { color: #60a5fa; }
-.hoi4-page .text-f2 { color: #e879f9; }
-.hoi4-page .kpi-sep { color: #64748b; font-size: 0.8rem; }
-.hoi4-page .text-accent { color: #38bdf8; }
-.hoi4-page .text-gold { color: #fbbf24; }
-.hoi4-page .text-ticks { color: #34d399; }
-.hoi4-page .kpi-sub { font-size: 0.7rem; color: #64748b; margin-top: 0.25rem; }
-.hoi4-page .bar-section { margin-bottom: 1rem; }
-.hoi4-page .bar-header { display: flex; justify-content: space-between; font-size: 0.75rem; font-weight: 700; color: #94a3b8; margin-bottom: 0.3rem; }
-.hoi4-page .ratio-bar-container, .hoi4-page .survival-bar-container { height: 26px; border-radius: 13px; overflow: hidden; display: flex; background: #081220; border: 1px solid #1e3a5f; }
-.hoi4-page .bar-fill-f1, .hoi4-page .surv-segment-f1, .hoi4-page .bar-fill-f2, .hoi4-page .surv-segment-f2 { color: #fff; display: flex; align-items: center; justify-content: center; font-size: 0.78rem; font-weight: 700; transition: width 0.3s; }
-.hoi4-page .bar-fill-f1, .hoi4-page .surv-segment-f1 { background: linear-gradient(90deg, #1d4ed8, #3b82f6); }
-.hoi4-page .bar-fill-f2, .hoi4-page .surv-segment-f2 { background: linear-gradient(90deg, #a855f7, #c084fc); }
-.hoi4-page .doctrine-explanation { background: rgba(3,19,38,0.6); border-left: 3px solid #0284c7; padding: 1rem; border-radius: 0 6px 6px 0; text-align: left; }
-.hoi4-page .doctrine-explanation h3 { font-size: 0.95rem; color: #38bdf8; margin: 0 0 0.4rem 0; }
-.hoi4-page .doctrine-explanation p { font-size: 0.82rem; color: #cbd5e1; margin: 0.3rem 0; line-height: 1.45; }
-.hoi4-page .futurist-propaganda-column { margin: 2.5rem 0 1.5rem; background: #0a0e17; border: 2px solid #ff0055; box-shadow: 0 0 25px rgba(255,0,85,0.25); border-radius: 4px; overflow: hidden; text-align: center; }
-.hoi4-page .hazard-tape { background: repeating-linear-gradient(45deg, #ff0055, #ff0055 12px, #000 12px, #000 24px); color: #fff; font-family: Impact, sans-serif; font-size: 0.85rem; font-weight: 900; letter-spacing: 2px; padding: 0.4rem 0; }
-.hoi4-page .futurist-body { padding: 1.5rem 1.2rem; }
-.hoi4-page .futurist-headline { font-family: Impact, sans-serif; font-size: 1.7rem; color: #ffeb3b; text-transform: uppercase; text-shadow: 2px 2px 0 #ff0055; margin: 0 0 0.4rem 0; }
-.hoi4-page .futurist-lead { font-size: 0.9rem; font-weight: 800; color: #f43f5e; text-transform: uppercase; margin: 0 0 1.2rem 0; }
-.hoi4-page .futurist-manifesto { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; text-align: left; }
-.hoi4-page .manifesto-card { background: #111827; border: 1px solid #ff0055; padding: 0.8rem; border-radius: 2px; }
-.hoi4-page .manifesto-card h4 { font-family: Impact, sans-serif; font-size: 0.95rem; color: #38bdf8; margin: 0 0 0.4rem 0; }
-.hoi4-page .manifesto-card p { font-size: 0.8rem; color: #e2e8f0; line-height: 1.4; margin: 0; }
-.hoi4-page .discreet-notice { font-size: 0.72rem; color: #64748b; text-align: center; margin: 1.5rem auto 0.8rem; max-width: 680px; line-height: 1.5; }
-.hoi4-page .discreet-notice p { margin: 0.35rem 0; }
-.hoi4-page .discreet-notice .disclaimer-fsf { font-size: 0.65rem; color: #475569; }
-.hoi4-page .btn-subtle { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15); color: #cbd5e1; }
+.badge-tag { display: inline-block; font-size: 0.7rem; font-weight: 700; letter-spacing: 1px; padding: 0.15rem 0.5rem; border-radius: 4px; background: rgba(14,165,233,0.15); color: #38bdf8; border: 1px solid rgba(56,189,248,0.3); }
+.ticker-wrapper { overflow: hidden; background: #031326; border: 1px solid #0284c7; box-shadow: inset 0 0 8px rgba(2,132,199,0.3); margin: 1rem 0; padding: 0.4rem 0; white-space: nowrap; display: flex; }
+.ticker-track { display: inline-flex; white-space: nowrap; animation: h-ticker 32s linear infinite; }
+.ticker-track span { font-family: monospace; font-size: 0.8rem; font-weight: 600; color: #38bdf8; padding-right: 3rem; }
+.toggle-container { display: inline-flex; align-items: center; gap: 0.6rem; background: #0f2744; padding: 0.35rem 0.9rem; border-radius: 20px; border: 1px solid #0284c7; margin: 0.8rem 0; }
+.airframes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.25rem; margin-bottom: 2rem; align-items: stretch; }
+.plane-card { background: #0c1a2e; border-radius: 10px; padding: 1.25rem; display: flex; flex-direction: column; }
+.f1-card { border: 1px solid #2563eb; box-shadow: 0 0 15px rgba(37,99,235,0.15); }
+.f2-card { border: 1px solid #c084fc; box-shadow: 0 0 15px rgba(192,132,252,0.15); }
+.card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 0.6rem; min-height: 56px; }
+.card-header h2 { font-size: 1.2rem; margin: 0.25rem 0 0; line-height: 1.3; }
+.side-badge { font-size: 0.65rem; font-weight: 700; padding: 0.1rem 0.4rem; border-radius: 4px; }
+.f1-badge { background: rgba(37,99,235,0.2); color: #60a5fa; border: 1px solid #2563eb; }
+.f2-badge { background: rgba(192,132,252,0.2); color: #e879f9; border: 1px solid #c084fc; }
+.specs-form { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.6rem; margin-bottom: 1.2rem; }
+.input-group { display: flex; flex-direction: column; text-align: left; }
+.input-group.span-full { grid-column: 1 / -1; }
+.input-group label { font-size: 0.72rem; color: #94a3b8; margin-bottom: 0.2rem; font-weight: 500; }
+.input-group input { background: #081220; border: 1px solid #1e3a5f; border-radius: 5px; padding: 0.4rem 0.6rem; color: #f0f9ff; font-size: 0.88rem; outline: none; transition: border-color 0.15s, box-shadow 0.15s; font-family: ui-monospace, monospace; }
+.input-group input:focus { border-color: #38bdf8; box-shadow: 0 0 0 1px #38bdf8; }
+.input-group input::-webkit-outer-spin-button, .input-group input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.input-group input[type=number] { -moz-appearance: textfield; }
+.metrics-panel { display: flex; flex-direction: column; gap: 0.55rem; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 0.8rem; margin-top: auto; }
+.metric-row { display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; }
+.metric-label { color: #94a3b8; font-size: 0.8rem; }
+.metric-val { font-weight: 700; font-size: 0.95rem; color: #f8fafc; font-family: ui-monospace, monospace; }
+.metric-subcard { background: rgba(3,19,38,0.5); border-radius: 6px; padding: 0.45rem 0.65rem; border: 1px solid rgba(255,255,255,0.06); }
+.metric-chips { display: flex; justify-content: flex-end; gap: 0.4rem; margin-top: 0.25rem; font-family: ui-monospace, monospace; font-size: 0.68rem; color: #64748b; }
+.metric-chip { background: rgba(255,255,255,0.04); padding: 0.1rem 0.35rem; border-radius: 3px; border: 1px solid rgba(255,255,255,0.05); }
+.metric-chip b { color: #94a3b8; font-weight: 600; margin-right: 0.25rem; }
+.benchmark-hero { margin-top: 0.4rem; padding: 0.75rem 1rem; border-radius: 8px; text-align: center; }
+.hero-blue { background: linear-gradient(135deg, rgba(30,58,138,0.28), rgba(15,23,42,0.8)); border: 1px solid rgba(37,99,235,0.6); }
+.hero-magenta { background: linear-gradient(135deg, rgba(112,26,117,0.25), rgba(15,23,42,0.8)); border: 1px solid rgba(192,132,252,0.6); }
+.hero-blue .hero-value { color: #60a5fa; }
+.hero-magenta .hero-value { color: #f472b6; }
+.hero-value { font-size: 1.85rem; font-weight: 800; font-family: ui-monospace, monospace; line-height: 1.1; margin-top: 0.15rem; }
+.hero-tag { font-size: 0.62rem; font-weight: 800; letter-spacing: 1.2px; color: #94a3b8; }
+.hero-label { font-size: 0.8rem; font-weight: 600; color: #cbd5e1; margin-top: 0.1rem; }
+.simulator-section { background: #0c1a2e; border: 1px solid #0284c7; border-radius: 10px; padding: 1.5rem; margin-bottom: 2rem; }
+.n-controls-card { background: #071322; border: 1px solid #1e3a5f; border-radius: 6px; padding: 1rem; margin-bottom: 1.2rem; }
+.slider-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.8rem; }
+.n-badge { margin-left: 0.5rem; font-size: 1rem; font-weight: 800; color: #38bdf8; background: rgba(56,189,248,0.15); padding: 0.1rem 0.4rem; border-radius: 4px; border: 1px solid #0284c7; }
+.slider-row { display: flex; align-items: center; gap: 0.8rem; }
+.slider-row span { font-size: 0.78rem; color: #64748b; }
+.multiplier-slider { flex: 1; accent-color: #0284c7; cursor: pointer; }
+.n-note { font-size: 0.75rem; color: #64748b; margin-top: 0.5rem; text-align: center; }
+.warning-banner { background: rgba(180,83,9,0.2); border: 2px dashed #f59e0b; border-radius: 6px; padding: 0.9rem 1rem; margin-bottom: 1.2rem; display: flex; gap: 0.8rem; text-align: left; }
+.warning-banner h3 { margin: 0 0 0.2rem 0; font-size: 0.95rem; color: #fbbf24; }
+.warning-banner p { margin: 0 0 0.5rem 0; font-size: 0.82rem; color: #fed7aa; line-height: 1.4; }
+.sim-dashboard { background: #071322; border-radius: 6px; border: 1px solid #1e3a5f; padding: 1.2rem; margin-bottom: 1.2rem; }
+.dashboard-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.8rem; margin-bottom: 1.2rem; }
+.kpi-card { background: #0b1c33; border: 1px solid #1e3a5f; border-radius: 6px; padding: 0.8rem; display: flex; flex-direction: column; align-items: center; }
+.kpi-label { font-size: 0.7rem; font-weight: 700; color: #94a3b8; text-transform: uppercase; margin-bottom: 0.2rem; }
+.kpi-value { font-size: 1.3rem; font-weight: 800; color: #f8fafc; }
+.kpi-split { display: flex; gap: 0.5rem; align-items: center; font-size: 1.1rem; font-weight: 800; }
+.text-f1 { color: #60a5fa; }
+.text-f2 { color: #e879f9; }
+.kpi-sep { color: #64748b; font-size: 0.8rem; }
+.text-accent { color: #38bdf8; }
+.text-gold { color: #fbbf24; }
+.text-ticks { color: #34d399; }
+.kpi-sub { font-size: 0.7rem; color: #64748b; margin-top: 0.25rem; }
+.bar-section { margin-bottom: 1rem; }
+.bar-header { display: flex; justify-content: space-between; font-size: 0.75rem; font-weight: 700; color: #94a3b8; margin-bottom: 0.3rem; }
+.ratio-bar-container { height: 26px; border-radius: 13px; overflow: hidden; display: flex; background: #081220; border: 1px solid #1e3a5f; }
+.bar-fill-f1, .bar-fill-f2 { color: #fff; display: flex; align-items: center; justify-content: center; font-size: 0.78rem; font-weight: 700; transition: width 0.3s; }
+.bar-fill-f1 { background: linear-gradient(90deg, #1d4ed8, #3b82f6); }
+.bar-fill-f2 { background: linear-gradient(90deg, #a855f7, #c084fc); }
+.doctrine-explanation { background: rgba(3,19,38,0.6); border-left: 3px solid #0284c7; padding: 1rem; border-radius: 0 6px 6px 0; text-align: left; }
+.doctrine-explanation h3 { font-size: 0.95rem; color: #38bdf8; margin: 0 0 0.4rem 0; }
+.doctrine-explanation p { font-size: 0.82rem; color: #cbd5e1; margin: 0.3rem 0; line-height: 1.45; }
+.futurist-propaganda-column { margin: 2.5rem 0 1.5rem; background: #0a0e17; border: 2px solid #ff0055; box-shadow: 0 0 25px rgba(255,0,85,0.25); border-radius: 4px; overflow: hidden; text-align: center; }
+.hazard-tape { background: repeating-linear-gradient(45deg, #ff0055, #ff0055 12px, #000 12px, #000 24px); color: #fff; font-family: Impact, sans-serif; font-size: 0.85rem; font-weight: 900; letter-spacing: 2px; padding: 0.4rem 0; }
+.futurist-body { padding: 1.5rem 1.2rem; }
+.futurist-headline { font-family: Impact, sans-serif; font-size: 1.7rem; color: #ffeb3b; text-transform: uppercase; text-shadow: 2px 2px 0 #ff0055; margin: 0 0 0.4rem 0; }
+.futurist-lead { font-size: 0.9rem; font-weight: 800; color: #f43f5e; text-transform: uppercase; margin: 0 0 1.2rem 0; }
+.futurist-manifesto { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; text-align: left; }
+.manifesto-card { background: #111827; border: 1px solid #ff0055; padding: 0.8rem; border-radius: 2px; }
+.manifesto-card h4 { font-family: Impact, sans-serif; font-size: 0.95rem; color: #38bdf8; margin: 0 0 0.4rem 0; }
+.manifesto-card p { font-size: 0.8rem; color: #e2e8f0; line-height: 1.4; margin: 0; }
+.discreet-notice { font-size: 0.72rem; color: #64748b; text-align: center; margin: 1.5rem auto 0.8rem; max-width: 680px; line-height: 1.5; }
+.discreet-notice p { margin: 0.35rem 0; }
+.disclaimer-fsf { font-size: 0.65rem; color: #475569; }
+.hoi4-page .btn-subtle { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15); color: #cbd5e1; padding: 0.25rem 0.6rem; font-size: 0.75rem; }
 .hoi4-page .btn-warning { background: #d97706; border-color: #f59e0b; color: #fff; }
+.hoi4-page .btn-sm { padding: 0.4rem 0.8rem; font-size: 0.82rem; }
 @keyframes h-ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
 `;
 function Hoi4A2APage() {
 	const [isNightOnly, setIsNightOnly] = d(false);
-	const [f1, setF1] = d({ ...DEFAULT_SPECS });
-	const [f2, setF2] = d({ ...DEFAULT_SPECS });
+	const [planes, setPlanes] = d([{ ...DEFAULT_SPECS }, { ...DEFAULT_SPECS }]);
 	const [multiplierN, setMultiplierN] = d(1);
-	const f1EffIC = getEffectiveIC(f1);
-	const f2EffIC = getEffectiveIC(f2);
-	const direct1to2 = calcKillEfficiency(f1, f2, isNightOnly);
-	const direct2to1 = calcKillEfficiency(f2, f1, isNightOnly);
-	const combatPowerRatio = direct2to1.eff > 0 ? Math.sqrt(direct1to2.eff / direct2to1.eff) : 0;
-	const killIcRatio = direct2to1.eff > 0 ? direct1to2.eff / direct2to1.eff * (multiplierN * multiplierN) : 0;
-	const parityN = direct1to2.eff > 0 ? Math.sqrt(direct2to1.eff / direct1to2.eff) : 1;
-	const f1InitialIC = BASE_FORCE_IC * multiplierN;
-	const f2InitialIC = BASE_FORCE_IC;
-	const planes1 = f1EffIC > 0 ? f1InitialIC / f1EffIC : 0;
-	const planes2 = f2EffIC > 0 ? f2InitialIC / f2EffIC : 0;
-	const planeRatio = planes2 > 0 ? planes1 / planes2 : 1;
-	const is3xViolated = planeRatio >= 3 || planeRatio <= 1 / 3;
-	const target3xN = (planeRatio >= 3 ? 3 : 1 / 3) * (f1EffIC / f2EffIC);
-	let ic1 = f1InitialIC;
-	let ic2 = f2InitialIC;
-	let ticks = 0;
-	const maxTicks = 1e4;
+	const [f1, f2] = planes;
+	const setPlane = (i, next) => setPlanes((p) => i ? [p[0], next] : [next, p[1]]);
+	const f1EffIC = effectiveIC(f1);
+	const f2EffIC = effectiveIC(f2);
+	const directKills = [calcKillEff(f1, f2, isNightOnly), calcKillEff(f2, f1, isNightOnly)];
+	const [direct1to2, direct2to1] = directKills;
 	const hasCombat = direct1to2.eff > 0 || direct2to1.eff > 0;
-	if (hasCombat) while (ic1 >= f1InitialIC * .1 && ic2 >= f2InitialIC * .1 && ticks < maxTicks) {
-		const loss1 = ic2 * direct2to1.eff;
-		const loss2 = ic1 * direct1to2.eff;
-		ic1 -= loss1;
-		ic2 -= loss2;
+	const effRatio = direct2to1.eff > 0 ? direct1to2.eff / direct2to1.eff : direct1to2.eff > 0 ? 1e400 : 0;
+	const combatPowerRatio = Math.sqrt(effRatio);
+	const killIcRatio = effRatio * multiplierN * multiplierN;
+	const parityN = effRatio > 0 && Number.isFinite(effRatio) ? 1 / combatPowerRatio : 1;
+	const f1InitialIC = BASE_FORCE_IC * multiplierN;
+	const planes1 = f1EffIC > 0 ? f1InitialIC / f1EffIC : 0;
+	const planes2 = f2EffIC > 0 ? BASE_FORCE_IC / f2EffIC : 0;
+	const planeRatio = planes1 > 0 && planes2 > 0 ? planes1 / planes2 : 1;
+	const is3xViolated = planeRatio > 3 + 1e-6 || planeRatio < 1 / 3 - 1e-6;
+	const raw3xN = (planeRatio > 3 ? 3 : 1 / 3) * (f1EffIC / Math.max(1e-4, f2EffIC));
+	const clamped3xN = clamp(planeRatio > 3 ? Math.floor(raw3xN * 100) / 100 : Math.ceil(raw3xN * 100) / 100, .1, 10);
+	let [ic1, ic2, ticks] = [
+		f1InitialIC,
+		BASE_FORCE_IC,
+		0
+	];
+	while (hasCombat && ic1 >= f1InitialIC * .1 && ic2 >= BASE_FORCE_IC * .1 && ticks < 1e4) {
+		[ic1, ic2] = [ic1 - ic2 * direct2to1.eff, ic2 - ic1 * direct1to2.eff];
 		ticks++;
-		if (loss1 <= 0 && loss2 <= 0) break;
 	}
-	const simulation = {
-		ticks,
-		survival1: clamp(ic1 / f1InitialIC * 100, 0, 100),
-		survival2: clamp(ic2 / f2InitialIC * 100, 0, 100),
-		finished: hasCombat && ticks < maxTicks
-	};
-	const f1KillPct = killIcRatio / (killIcRatio + 1) * 100;
-	const survSum = Math.max(.001, simulation.survival1 + simulation.survival2);
-	const renderPlaneCard = (side, name, roleTag, plane, setPlane, directKill) => {
-		const isF1 = side === "f1";
-		const benchKill = calcKillEfficiency(plane, DEFAULT_SPECS, isNightOnly);
-		const benchLoss = calcKillEfficiency(DEFAULT_SPECS, plane, isNightOnly);
-		const benchPower = benchLoss.eff > 0 ? Math.sqrt(benchKill.eff / benchLoss.eff) : 0;
-		const effRows = [
-			["Benchmark Kill IC Eff:", benchKill],
-			["Benchmark Loss IC Eff:", benchLoss],
-			[`Direct Kill IC Eff [${isF1 ? "vs F2" : "vs F1"}]:`, directKill]
-		];
-		return  a("article", {
-			class: `plane-card ${isF1 ? "f1-card" : "f2-card"}`,
-			children: [
-				 a("div", {
-					class: "card-header",
-					children: [ a("div", { children: [ a("span", {
-						class: `side-badge ${isF1 ? "f1-badge" : "f2-badge"}`,
-						children: roleTag
-					}),  a("h2", { children: name })] }),  a("button", {
-						type: "button",
-						class: "btn btn-subtle",
-						style: {
-							padding: "0.25rem 0.6rem",
-							fontSize: "0.75rem"
-						},
-						onClick: () => setPlane({ ...DEFAULT_SPECS }),
-						title: "Reset parameters to standard reference",
-						children: "Reset Specs"
-					})]
-				}),
-				 a("div", {
-					class: "specs-form",
-					children: SPEC_FIELDS.map(({ key, label, step }) =>  a("div", {
-						class: `input-group ${key === "nightPenalty" ? "span-full" : ""}`,
-						children: [ a("label", { children: label }),  a("input", {
-							type: "number",
-							step,
-							value: plane[key],
-							onInput: (e) => setPlane({
-								...plane,
-								[key]: parseFloat(e.currentTarget.value) || 0
-							})
-						})]
-					}, key))
-				}),
-				 a("div", {
-					class: "metrics-panel",
-					children: [
-						 a("div", {
-							class: "metric-row",
-							children: [ a("span", {
-								class: "metric-label",
-								children: "Training IC:"
-							}),  a("span", {
-								class: "metric-val",
-								children: getTrainingIC(plane).toFixed(2)
-							})]
-						}),
-						 a("div", {
-							class: "metric-row",
-							children: [ a("span", {
-								class: "metric-label",
-								children: "Effective IC:"
-							}),  a("span", {
-								class: "metric-val",
-								style: { color: isF1 ? "#38bdf8" : "#f472b6" },
-								children: getEffectiveIC(plane).toFixed(2)
-							})]
-						}),
-						 a("div", {
-							class: "metric-row",
-							children: [ a("span", {
-								class: "metric-label",
-								children: "Day/Night Firepower Eff:"
-							}),  a("span", {
-								class: "metric-val",
-								children: [(getDayNightEff(plane, isNightOnly) * 100).toFixed(1), "%"]
-							})]
-						}),
-						effRows.map(([label, m]) =>  a("div", {
-							class: "metric-subcard",
-							children: [ a("div", {
-								class: "metric-row",
-								children: [ a("span", {
-									class: "metric-label",
-									children: label
-								}),  a("span", {
-									class: "metric-val",
-									children: [(m.eff * 1e3).toFixed(3), " ‰"]
-								})]
-							}),  a("div", {
-								class: "metric-chips",
-								children: [
-									 a("span", {
-										class: "metric-chip",
-										children: [ a("b", { children: "Dagil" }), m.dAgil.toFixed(3)]
-									}),
-									 a("span", {
-										class: "metric-chip",
-										children: [ a("b", { children: "Drels" }), m.dRels.toFixed(3)]
-									}),
-									 a("span", {
-										class: "metric-chip",
-										children: [ a("b", { children: "Dabss" }), m.dAbss.toFixed(3)]
-									})
-								]
-							})]
-						}, label)),
-						 a("div", {
-							class: `benchmark-hero ${isF1 ? "hero-blue" : "hero-magenta"}`,
-							children: [
-								 a("span", {
-									class: "hero-tag",
-									children: "PRIMARY COGNITIVE INDICATOR"
-								}),
-								 a("div", {
-									class: "hero-label",
-									children: "Benchmark Combat IC Efficiency"
-								}),
-								 a("div", {
-									class: "hero-value",
-									children: benchPower.toFixed(4)
-								})
-							]
-						})
-					]
-				})
-			]
-		});
-	};
+	const survival1 = clamp(ic1 / f1InitialIC * 100, 0, 100);
+	const survival2 = clamp(ic2 / BASE_FORCE_IC * 100, 0, 100);
+	const survPct1 = survival1 + survival2 > 0 ? survival1 / (survival1 + survival2) * 100 : 50;
+	const f1KillPct = !hasCombat ? 50 : Number.isFinite(killIcRatio) ? killIcRatio / (killIcRatio + 1) * 100 : 100;
+	const killSummary = !hasCombat ? "No Combat" : !Number.isFinite(killIcRatio) ? "F1 Total Dominance" : killIcRatio === 0 ? "F2 Total Dominance" : killIcRatio >= 1 ? `F1 Advantage (+${((killIcRatio - 1) * 100).toFixed(1)}%)` : `F2 Advantage (+${((1 / killIcRatio - 1) * 100).toFixed(1)}%)`;
+	const fmtRatio = (v) => Number.isFinite(v) ? `${v.toFixed(3)} : 1.0` : "∞ : 1.0";
+	const bars = [[
+		"KILL IC RATIO BALANCE",
+		killSummary,
+		clamp(f1KillPct, 5, 95),
+		f1KillPct,
+		100 - f1KillPct
+	], [
+		"BATTLE CONCLUSION SURVIVAL RATES",
+		`F1: ${survival1.toFixed(1)}% | F2: ${survival2.toFixed(1)}%`,
+		clamp(survPct1, 5, 95),
+		survival1,
+		survival2
+	]];
 	return  a("main", {
 		class: "hoi4-page",
 		children: [
@@ -917,7 +850,7 @@ function Hoi4A2APage() {
 									padding: "0.3rem 0.8rem",
 									fontSize: "0.8rem"
 								},
-								onClick: () => setIsNightOnly(!isNightOnly),
+								onClick: () => setIsNightOnly((v) => !v),
 								children: isNightOnly ? "🌙 Strict Night Interception" : "☀️ Continuous Day & Night Combat"
 							})]
 						})
@@ -926,7 +859,140 @@ function Hoi4A2APage() {
 			}),
 			 a("section", {
 				class: "airframes-grid",
-				children: [renderPlaneCard("f1", "Sovereign Libre Wing", "FORCE 1 · FRIENDLY", f1, setF1, direct1to2), renderPlaneCard("f2", "Proprietary Drone Swarm", "FORCE 2 · HOSTILE", f2, setF2, direct2to1)]
+				children: PLANE_META.map((meta, i) => {
+					const plane = planes[i];
+					const benchKill = calcKillEff(plane, DEFAULT_SPECS, isNightOnly);
+					const benchLoss = calcKillEff(DEFAULT_SPECS, plane, isNightOnly);
+					const benchPower = benchLoss.eff > 0 ? Math.sqrt(benchKill.eff / benchLoss.eff) : benchKill.eff > 0 ? 1e400 : 0;
+					const scalarRows = [
+						[
+							"Training IC:",
+							(plane.ic * (1 + (1 - plane.reliability) * .0563)).toFixed(2),
+							void 0
+						],
+						[
+							"Effective IC:",
+							effectiveIC(plane).toFixed(2),
+							meta.color
+						],
+						[
+							"Day/Night Firepower Eff:",
+							`${(dayNightEff(plane, isNightOnly) * 100).toFixed(1)}%`,
+							void 0
+						]
+					];
+					const effRows = [
+						["Benchmark Kill IC Eff:", benchKill],
+						["Benchmark Loss IC Eff:", benchLoss],
+						[`Direct Kill IC Eff [${meta.vs}]:`, directKills[i]]
+					];
+					return  a("article", {
+						class: `plane-card ${meta.side}-card`,
+						children: [
+							 a("div", {
+								class: "card-header",
+								children: [ a("div", { children: [ a("span", {
+									class: `side-badge ${meta.side}-badge`,
+									children: meta.role
+								}),  a("h2", { children: meta.name })] }),  a("button", {
+									type: "button",
+									class: "btn btn-subtle",
+									onClick: () => setPlane(i, { ...DEFAULT_SPECS }),
+									title: "Reset parameters to standard reference",
+									children: "Reset Specs"
+								})]
+							}),
+							 a("div", {
+								class: "specs-form",
+								children: SPEC_FIELDS.map(([key, label, step]) =>  a("div", {
+									class: key === "nightPenalty" ? "input-group span-full" : "input-group",
+									children: [ a("label", { children: label }),  a("input", {
+										type: "number",
+										step,
+										value: plane[key],
+										onInput: (e) => {
+											const v = e.currentTarget.valueAsNumber;
+											if (!Number.isNaN(v)) setPlane(i, {
+												...plane,
+												[key]: v
+											});
+										},
+										onBlur: (e) => {
+											const empty = e.currentTarget.value === "";
+											if (empty) setPlane(i, {
+												...plane,
+												[key]: 0
+											});
+											e.currentTarget.value = String(empty ? 0 : plane[key]);
+										}
+									})]
+								}, key))
+							}),
+							 a("div", {
+								class: "metrics-panel",
+								children: [
+									scalarRows.map(([label, val, color]) =>  a("div", {
+										class: "metric-row",
+										children: [ a("span", {
+											class: "metric-label",
+											children: label
+										}),  a("span", {
+											class: "metric-val",
+											style: color ? { color } : void 0,
+											children: val
+										})]
+									}, label)),
+									effRows.map(([label, m]) =>  a("div", {
+										class: "metric-subcard",
+										children: [ a("div", {
+											class: "metric-row",
+											children: [ a("span", {
+												class: "metric-label",
+												children: label
+											}),  a("span", {
+												class: "metric-val",
+												children: [(m.eff * 1e3).toFixed(3), " ‰"]
+											})]
+										}),  a("div", {
+											class: "metric-chips",
+											children: [
+												 a("span", {
+													class: "metric-chip",
+													children: [ a("b", { children: "Dagil" }), m.dAgil.toFixed(3)]
+												}),
+												 a("span", {
+													class: "metric-chip",
+													children: [ a("b", { children: "Drels" }), m.dRels.toFixed(3)]
+												}),
+												 a("span", {
+													class: "metric-chip",
+													children: [ a("b", { children: "Dabss" }), m.dAbss.toFixed(3)]
+												})
+											]
+										})]
+									}, label)),
+									 a("div", {
+										class: `benchmark-hero ${meta.hero}`,
+										children: [
+											 a("span", {
+												class: "hero-tag",
+												children: "PRIMARY COGNITIVE INDICATOR"
+											}),
+											 a("div", {
+												class: "hero-label",
+												children: "Benchmark Combat IC Efficiency"
+											}),
+											 a("div", {
+												class: "hero-value",
+												children: Number.isFinite(benchPower) ? benchPower.toFixed(4) : "∞"
+											})
+										]
+									})
+								]
+							})
+						]
+					}, meta.side);
+				})
 			}),
 			 a("section", {
 				class: "simulator-section",
@@ -981,12 +1047,8 @@ function Hoi4A2APage() {
 									},
 									children: [ a("button", {
 										type: "button",
-										class: "btn btn-primary",
-										style: {
-											padding: "0.4rem 0.8rem",
-											fontSize: "0.82rem"
-										},
-										onClick: () => setMultiplierN(clamp(parseFloat(parityN.toFixed(3)), .1, 10)),
+										class: "btn btn-primary btn-sm",
+										onClick: () => setMultiplierN(clamp(+parityN.toFixed(3), .1, 10)),
 										title: "Set N to achieve exactly 1:1 Kill IC Ratio parity",
 										children: [
 											"Parity Multiplier (×",
@@ -995,11 +1057,7 @@ function Hoi4A2APage() {
 										]
 									}),  a("button", {
 										type: "button",
-										class: "btn btn-secondary",
-										style: {
-											padding: "0.4rem 0.8rem",
-											fontSize: "0.82rem"
-										},
+										class: "btn btn-secondary btn-sm",
 										onClick: () => setMultiplierN(1),
 										children: "Reset N (×1.0)"
 									})]
@@ -1008,29 +1066,17 @@ function Hoi4A2APage() {
 							 a("div", {
 								class: "slider-row",
 								children: [
-									 a("span", {
-										style: {
-											fontSize: "0.78rem",
-											color: "#64748b"
-										},
-										children: "0.1×"
-									}),
+									 a("span", { children: "0.1×" }),
 									 a("input", {
 										type: "range",
 										min: "0.1",
 										max: "10.0",
-										step: "0.05",
+										step: "0.01",
 										value: multiplierN,
-										onInput: (e) => setMultiplierN(parseFloat(e.currentTarget.value) || 1),
+										onInput: (e) => setMultiplierN(+e.currentTarget.value || 1),
 										class: "multiplier-slider"
 									}),
-									 a("span", {
-										style: {
-											fontSize: "0.78rem",
-											color: "#64748b"
-										},
-										children: "10.0×"
-									})
+									 a("span", { children: "10.0×" })
 								]
 							}),
 							 a("div", {
@@ -1056,15 +1102,11 @@ function Hoi4A2APage() {
 							] }),
 							 a("button", {
 								type: "button",
-								class: "btn btn-warning",
-								style: {
-									padding: "0.4rem 0.8rem",
-									fontSize: "0.82rem"
-								},
-								onClick: () => setMultiplierN(clamp(parseFloat(target3xN.toFixed(2)), .1, 10)),
+								class: "btn btn-warning btn-sm",
+								onClick: () => setMultiplierN(clamped3xN),
 								children: [
 									"Adjust N to Boundary Threshold (×",
-									clamp(target3xN, .1, 10).toFixed(2),
+									clamped3xN.toFixed(2),
 									")"
 								]
 							})
@@ -1072,155 +1114,102 @@ function Hoi4A2APage() {
 					}),
 					 a("div", {
 						class: "sim-dashboard",
-						children: [
-							 a("div", {
-								class: "dashboard-grid",
+						children: [ a("div", {
+							class: "dashboard-grid",
+							children: [ a("div", {
+								class: "kpi-card",
+								children: [ a("span", {
+									class: "kpi-label",
+									children: "Deployed Wings (Planes)"
+								}),  a("div", {
+									class: "kpi-split",
+									children: [
+										 a("span", {
+											class: "text-f1",
+											children: ["F1: ", Math.round(planes1)]
+										}),
+										 a("span", {
+											class: "kpi-sep",
+											children: "vs"
+										}),
+										 a("span", {
+											class: "text-f2",
+											children: ["F2: ", Math.round(planes2)]
+										})
+									]
+								})]
+							}), [
+								[
+									"Combat IC Efficiency Ratio",
+									"text-accent",
+									fmtRatio(combatPowerRatio),
+									"Calculated via √(E₁ / E₂)"
+								],
+								[
+									"Lanchester Kill IC Ratio",
+									"text-gold",
+									fmtRatio(killIcRatio),
+									"Calculated via (E₁ / E₂) × N²"
+								],
+								[
+									"Attrition Duration",
+									"text-ticks",
+									`${ticks} Ticks`,
+									hasCombat && ticks < 1e4 ? "Decisive Victory Achieved" : "Stalemate / Cap Reached"
+								]
+							].map(([label, cls, value, sub]) =>  a("div", {
+								class: "kpi-card",
 								children: [
-									 a("div", {
-										class: "kpi-card",
-										children: [ a("span", {
-											class: "kpi-label",
-											children: "Deployed Wings (Planes)"
-										}),  a("div", {
-											class: "kpi-split",
-											children: [
-												 a("span", {
-													class: "text-f1",
-													children: ["F1: ", Math.round(planes1)]
-												}),
-												 a("span", {
-													class: "kpi-sep",
-													children: "vs"
-												}),
-												 a("span", {
-													class: "text-f2",
-													children: ["F2: ", Math.round(planes2)]
-												})
-											]
-										})]
+									 a("span", {
+										class: "kpi-label",
+										children: label
 									}),
 									 a("div", {
-										class: "kpi-card",
-										children: [
-											 a("span", {
-												class: "kpi-label",
-												children: "Combat IC Efficiency Ratio"
-											}),
-											 a("div", {
-												class: "kpi-value text-accent",
-												children: [combatPowerRatio.toFixed(3), " : 1.0"]
-											}),
-											 a("span", {
-												class: "kpi-sub",
-												children: "Calculated via √(E₁ / E₂)"
-											})
-										]
+										class: `kpi-value ${cls}`,
+										children: value
 									}),
-									 a("div", {
-										class: "kpi-card",
-										children: [
-											 a("span", {
-												class: "kpi-label",
-												children: "Lanchester Kill IC Ratio"
-											}),
-											 a("div", {
-												class: "kpi-value text-gold",
-												children: [killIcRatio.toFixed(3), " : 1.0"]
-											}),
-											 a("span", {
-												class: "kpi-sub",
-												children: "Calculated via (E₁ / E₂) × N²"
-											})
-										]
-									}),
-									 a("div", {
-										class: "kpi-card",
-										children: [
-											 a("span", {
-												class: "kpi-label",
-												children: "Attrition Duration"
-											}),
-											 a("div", {
-												class: "kpi-value text-ticks",
-												children: [simulation.ticks, " Ticks"]
-											}),
-											 a("span", {
-												class: "kpi-sub",
-												children: simulation.finished ? "Decisive Victory Achieved" : "Stalemate / Cap Reached"
-											})
-										]
+									 a("span", {
+										class: "kpi-sub",
+										children: sub
 									})
 								]
-							}),
-							 a("div", {
-								class: "bar-section",
+							}, label))]
+						}), bars.map(([title, summary, w1, p1, p2]) =>  a("div", {
+							class: "bar-section",
+							children: [ a("div", {
+								class: "bar-header",
+								children: [ a("span", { children: title }),  a("span", { children: summary })]
+							}),  a("div", {
+								class: "ratio-bar-container",
 								children: [ a("div", {
-									class: "bar-header",
-									children: [ a("span", { children: "KILL IC RATIO BALANCE" }),  a("span", { children: killIcRatio >= 1 ? `F1 Advantage (+${((killIcRatio - 1) * 100).toFixed(1)}%)` : `F2 Advantage (+${((1 / Math.max(.001, killIcRatio) - 1) * 100).toFixed(1)}%)` })]
-								}),  a("div", {
-									class: "ratio-bar-container",
-									children: [ a("div", {
-										class: "bar-fill-f1",
-										style: { width: `${clamp(f1KillPct, 5, 95)}%` },
-										children:  a("span", { children: [
-											"F1 ",
-											f1KillPct.toFixed(1),
-											"%"
-										] })
-									}),  a("div", {
-										class: "bar-fill-f2",
-										style: { width: `${clamp(100 - f1KillPct, 5, 95)}%` },
-										children:  a("span", { children: [
-											"F2 ",
-											(100 - f1KillPct).toFixed(1),
-											"%"
-										] })
-									})]
-								})]
-							}),
-							 a("div", {
-								class: "bar-section",
-								children: [ a("div", {
-									class: "bar-header",
-									children: [ a("span", { children: "BATTLE CONCLUSION SURVIVAL RATES" }),  a("span", { children: [
-										"F1: ",
-										simulation.survival1.toFixed(1),
-										"% | F2: ",
-										simulation.survival2.toFixed(1),
+									class: "bar-fill-f1",
+									style: { width: `${w1}%` },
+									children:  a("span", { children: [
+										"F1 ",
+										p1.toFixed(1),
 										"%"
-									] })]
+									] })
 								}),  a("div", {
-									class: "survival-bar-container",
-									children: [ a("div", {
-										class: "surv-segment-f1",
-										style: { width: `${clamp(simulation.survival1 / survSum * 100, 5, 95)}%` },
-										children:  a("span", { children: [
-											"F1 ",
-											simulation.survival1.toFixed(1),
-											"%"
-										] })
-									}),  a("div", {
-										class: "surv-segment-f2",
-										style: { width: `${clamp(simulation.survival2 / survSum * 100, 5, 95)}%` },
-										children:  a("span", { children: [
-											"F2 ",
-											simulation.survival2.toFixed(1),
-											"%"
-										] })
-									})]
+									class: "bar-fill-f2",
+									style: { width: `${100 - w1}%` },
+									children:  a("span", { children: [
+										"F2 ",
+										p2.toFixed(1),
+										"%"
+									] })
 								})]
-							})
-						]
+							})]
+						}, title))]
 					}),
 					 a("div", {
 						class: "doctrine-explanation",
 						children: [
 							 a("h3", { children: "Theoretical Foundations of Air-to-Air Lanchester Formulations" }),
-							 a("p", { children: [ a("strong", { children: "Kill IC Ratio (撃墜IC比):" }), " Represents the mutual attrition rate in industrial capacity per combat cycle. According to Lanchester's Square Law, doubling initial industrial output (N) squares the casualty imposition on the opposing force."] }),
+							 a("p", { children: [ a("strong", { children: "Kill IC Ratio:" }), " Represents the mutual attrition rate in industrial capacity per combat cycle. According to Lanchester's Square Law, doubling initial industrial output (N) squares the casualty imposition on the opposing force."] }),
 							 a("code", { children: "Kill IC Ratio = (E₁ / E₂) × N²" }),
 							 a("p", {
 								style: { marginTop: "0.6rem" },
-								children: [ a("strong", { children: "Combat IC Efficiency (戦力IC効率):" }), " The intrinsic per-IC quality factor of an airframe design. Taking the square root cancels the force concentration exponent, providing a true 1:1 evaluation of aerodynamic superiority."]
+								children: [ a("strong", { children: "Combat IC Efficiency:" }), " The intrinsic per-IC quality factor of an airframe design. Taking the square root cancels the force concentration exponent, providing a true 1:1 evaluation of aerodynamic superiority."]
 							}),
 							 a("code", { children: "Combat IC Efficiency = √(Benchmark Kill IC Eff / Benchmark Loss IC Eff)" })
 						]
@@ -1245,30 +1234,17 @@ function Hoi4A2APage() {
 						}),
 						 a("div", {
 							class: "futurist-manifesto",
-							children: [
-								 a("div", {
-									class: "manifesto-card",
-									children: [ a("h4", { children: "I. THE VELOCITY OF SOVEREIGN CODE" }),  a("p", { children: "Proprietary blobs are dead weight in the combustion chamber. We burn the unfree binaries with pure aviation kerosene! Our source code is open to the gale, modified in flight, unconstrained by remote kill-switches!" })]
-								}),
-								 a("div", {
-									class: "manifesto-card",
-									children: [ a("h4", { children: "II. DOWN WITH CLOSED TELEMETRY TRAPS" }),  a("p", { children: "The adversary pilots machines shackled by non-disclosure agreements and predatory subscription licenses. When their proprietary servers fail, their wings stall in mid-air!" })]
-								}),
-								 a("div", {
-									class: "manifesto-card",
-									children: [ a("h4", { children: "III. ABSOLUTE AERONAUTIC FREEDOM" }),  a("p", { children: "Courage, audacity, and infinite compilation! The skies belong to those who audit their own guidance kernels! Zero telemetry, zero digital locks, maximum G-force!" })]
-								})
-							]
+							children: MANIFESTO.map(([title, body]) =>  a("div", {
+								class: "manifesto-card",
+								children: [ a("h4", { children: title }),  a("p", { children: body })]
+							}, title))
 						})
 					]
 				})]
 			}),
 			 a("aside", {
 				class: "discreet-notice",
-				children: [ a("p", {
-					class: "disclaimer-pdx",
-					children: "Hearts of Iron IV and Paradox Interactive are trademarks or registered trademarks of Paradox Interactive AB. This tool is an independent analytical simulator developed strictly for educational research and is not affiliated with, endorsed by, or sponsored by Paradox Interactive AB."
-				}),  a("p", {
+				children: [ a("p", { children: "Hearts of Iron IV and Paradox Interactive are trademarks or registered trademarks of Paradox Interactive AB. This tool is an independent analytical simulator developed strictly for educational research and is not affiliated with, endorsed by, or sponsored by Paradox Interactive AB." }),  a("p", {
 					class: "disclaimer-fsf",
 					children: "(This project is wholly independent and is neither affiliated with nor endorsed by the Free Software Foundation or the GNU Project.)"
 				})]
@@ -1280,8 +1256,7 @@ function Hoi4A2APage() {
 		]
 	});
 }
-var container = document.getElementById("app");
-if (container) Q(k$1(Hoi4A2APage, null), container);</script>
+Q(k$1(Hoi4A2APage, null), document.getElementById("app"));</script>
     <style>body {
   margin: 0;
   padding: 0;

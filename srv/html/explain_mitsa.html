@@ -417,7 +417,46 @@ function D(n) {
 function G(n, t) {
 	return "function" == typeof t ? t(n) : t;
 }
-var LICITE = "================================================================================\nTHIRD-PARTY SOFTWARE NOTICES AND LICENSES\n================================================================================\n\nThis software incorporates components from the following third-party software:\n\n--------------------------------------------------------------------------------\npreact v11.2.0 (https://preactjs.com)\n--------------------------------------------------------------------------------\nThe MIT License (MIT)\n\nCopyright (c) 2015-present Jason Miller\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.";
+var LICITE = `================================================================================
+THIRD-PARTY SOFTWARE NOTICES AND LICENSES
+================================================================================
+
+This software incorporates components from the following third-party software.
+Shared license texts are consolidated in the LICENSE TEXTS section below.
+
+--------------------------------------------------------------------------------
+COMPONENTS
+--------------------------------------------------------------------------------
+
+preact v11.2.0 (https://preactjs.com)
+  License: MIT [License #1]
+  Copyright (c) 2015-present Jason Miller
+
+================================================================================
+LICENSE TEXTS
+================================================================================
+
+--------------------------------------------------------------------------------
+[License #1] MIT
+Applies to: preact v11.2.0
+--------------------------------------------------------------------------------
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.`;
 var f = Symbol.for("pv");
 var o = 0;
 Array.isArray;
@@ -442,8 +481,7 @@ function a(t, e, n$1, u, a, i) {
 	};
 	return (a || i) && (s.__source = a, s.__self = i), n.vnode && n.vnode(s), s;
 }
-var buildArr = (year, holder) => {
-	return `================================================================================
+var buildArr = (year, holder) => `================================================================================
 ALL RIGHTS RESERVED
 SPDX-License-Identifier: NONE
 ================================================================================
@@ -456,11 +494,10 @@ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
 AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THIS WORK OR THE USE THEREOF.`;
-};
-function renderLicense(name, year, holder, text) {
-	const content = `${text}\n\n${LICITE}`;
+var makeLicense = (name, build) => ({ year, holder }) => {
+	const text = build(year, holder);
 	return  a("footer", {
-		className: "license",
+		class: "license",
 		children:  a("details", { children: [ a("summary", { children: [
 			"This file: Copyright © ",
 			year,
@@ -468,12 +505,10 @@ function renderLicense(name, year, holder, text) {
 			holder,
 			" · ",
 			name
-		] }),  a("pre", { children: content })] })
+		] }),  a("pre", { children: LICITE ? `${text}\n\n${LICITE}` : text })] })
 	});
-}
-function LicenseArr({ year, holder }) {
-	return renderLicense("All Rights Reserved", year, holder, buildArr(year, holder));
-}
+};
+var LicenseArr = makeLicense("All Rights Reserved", buildArr);
 var PAGE_CSS = `
 body { background-color: #d8e4f0; color: #1e293b; }
 .explain-mitsa { max-width: 980px; margin: 1.5rem auto 4rem; padding: 0 1rem; color: #1e293b; text-align: left; }
@@ -510,144 +545,145 @@ body { background-color: #d8e4f0; color: #1e293b; }
 var LANGS = [["en", "English"], ["ja", "日本語"]];
 var CONTENT = {
 	en: {
-		kicker: "Intellectual Property & Technology Transactions Analysis · MIT-SA v0.43-draft",
-		title: "Legal Structure & Practical Analysis of the MIT-SA License",
-		subtitle: "A structural analysis of the Self-Applying MIT License (MIT-SA v0.43-draft): genesis under generative AI development, the subjective drift of \"source code\", foundational principles and power dynamics, localization of license contagion, reverse engineering clauses, distribution provisions, and termination mechanics.",
+		kicker: "Intellectual Property & Technology Law Analysis · MIT-SA v0.43-draft",
+		title: "Structural Analysis of the MIT-SA License",
+		subtitle: "An analytical commentary on The MIT License - Self-Applying Variant (MIT-SA v0.43-draft): its genesis in VLM-driven development, the workflow-dependent relativity of \"source code,\" core principles and power dynamics, containment of license contagion, reverse engineering safeguards, network distribution mandates, and per-copy termination mechanics.",
 		s1: {
-			title: "1. Basic Overview & Legal Positioning",
-			beforeQuote: ["This commentary analyzes MIT-SA v0.43-draft. The Self-Applying MIT License (SPDX formal designation: MIT-SA, or LicenseRef-MIT-SA) represents a targeted modernization of the classic permissive MIT License through the introduction of reciprocal Share-Alike (SA) provisions. Pragmatically, it is most accurately characterized as \"an AGPL-equivalent reciprocal covenant operable even within non-OSS and proprietary commercial environments.\"", "While preserving the commercial flexibility inherent to MIT, MIT-SA guarantees reverse engineering rights and mandates the provision of runnable binaries upon network distribution, thereby securing the primary author’s initiative and end-user availability."],
-			afterQuote: "From a defensive IP standpoint, the author explicitly states regarding the economic copyright of the license text itself: \"The author disclaims copyright to this license text.\" Explicitly disclaiming economic rights in the text completely blocks copyright disputes and counterclaim risks over reproducing or distributing the license wording. Meanwhile, moral rights (droit moral) are intentionally not waived so as to maintain legal coherence with the inalienability of moral rights in civil law jurisdictions (such as Japan and continental Europe), while securing a minimum defensive shield against identity misappropriation or improper attribution claims by third parties."
+			title: "1. Overview & Legal Positioning",
+			beforeQuote: ["This commentary examines MIT-SA v0.43-draft (The MIT License - Self-Applying Variant). Conceptually, MIT-SA introduces Share-Alike (SA) reciprocity into the classic MIT License while modernizing its operative terms. From a practical licensing perspective, it is best understood as an AGPL-like reciprocal license that remains operable in non-OSS distribution contexts.", "Its SPDX identifier is expressed using the custom license format: LicenseRef-MIT-SA. While retaining an MIT-derived baseline, MIT-SA combines explicit reverse engineering protections with format-agnostic self-hosting distribution requirements to preserve both the primary author’s strategic control and end-user availability."],
+			afterQuote: "From an IP defense standpoint, the license text itself carries the statement: \"The author disclaims copyright to this license text.\" By disclaiming copyright strictly as to the text of the license, the author mitigates copyright-based friction or retaliatory claims over reproducing and attaching the license wording. At the same time, the license deliberately does not stipulate a non-exercise or waiver of moral rights."
 		},
 		s2: {
-			title: "2. Genesis & The Locus of \"Source Code\"",
-			lead: "The genesis of MIT-SA stems from severe structural friction between classic copyleft jurisprudence (such as the AGPL) and modern Vision-Language Model (VLM)-driven development practices.",
+			title: "2. Genesis & The Relativity of \"Source Code\"",
+			lead: "MIT-SA originated from concrete licensing friction encountered when evaluating the AGPL for modern Vision-Language Model (VLM)-driven HTML tool development.",
 			subs: [
-				["VLM-Driven Development & The Sole Trust Anchor (HTML)", "In initial self-contained web tool development, a VLM directly edited a single HTML file to generate a tool running in the browser. At this stage, the browser-executable HTML itself was the sole trust anchor (Single Source of Truth) and functioned as the objective \"source code.\""],
-				["Introduction of Intermediate Representation (Preact/JSX)", "To address prompt capacity and inference limits, Preact was adopted as a component-oriented Intermediate Representation (IR). The pipeline became multi-layered: \"VLM → Preact (Intermediate Representation) → Single HTML (Deliverable Software).\""],
-				["Two Structural Failures Triggered by the AGPL", "Following this pipeline change, the definition of the \"preferred form for making modifications (source code)\" under conventional AGPL interpretation improperly shifted from the HTML to the Preact code. This gave rise to two critical contradictions:"]
+				["Initial AGPL Plan & VLM-Edited HTML as the Sole Trust Anchor", "The author initially intended to license standalone HTML tools under the AGPL. In the initial VLM-driven workflow, the VLM edited the HTML directly, making that HTML file both the sole trust anchor and the effective source code."],
+				["Introduction of Preact as an Intermediate Representation", "When VLM capability limitations necessitated a more structured layer, Preact was introduced as an intermediate representation, shifting the production pipeline to \"VLM → Preact → HTML.\" Critically, the author did not directly edit the .tsx files generating the HTML, whereas considerable engineering effort had been invested in building out the surrounding Preact toolchain."],
+				["Two Structural Issues Raised by AGPL Interpretation", "Introducing this intermediate step caused the AGPL’s conception of \"source code\" to migrate from the HTML output to the Preact layer, exposing two distinct problems:"]
 			],
-			fails: [["Subjective Drift of \"Source Code\":", "The fact that the legal locus of \"source code\" shifted merely by inserting a single automated build step proved that under modern machine-generation paradigms, the concept of \"source code\" is not an objective entity, but merely a subjective and fragile classification."], ["Expropriation of Unrelated Toolchains:", "Traditional AGPL interpretation disregarded the HTML—the true self-contained trust anchor—as a \"mere intermediate binary,\" while improperly seeking to expropriate surrounding Preact build environments and toolchain code that had no direct functional nexus to the HTML tool itself."]],
-			conclusion: "Consequently, the AGPL framework—which predicates its disclosure triggers on \"source code\"—was deemed structurally broken, and MIT-SA was designed around \"the Software\" itself as a deliverable binary."
+			fails: [["Workflow-Dependent Relativity of \"Source Code\":", "The fact that simply adding an intermediate processing step relocated what counted as \"source code\" demonstrated that, under modern development workflows, \"source code\" is not a fixed ontological category but merely a workflow-dependent, relative classification."], ["Object-Code Reclassification & Unrelated Toolchain Exposure:", "Under conventional AGPL interpretation, the HTML—despite remaining the true trust anchor—was treated as object code, while the custom Preact toolchain, which had no direct functional connection to the HTML tool itself, risked being swept into the scope of Corresponding Source disclosure."]],
+			conclusion: "Faced with these mismatches, the author abandoned the plan to adopt the AGPL and instead drafted a self-applying variant of the MIT License."
 		},
 		s3: {
-			title: "3. Foundational Principles & Power Dynamics",
-			lead: "To reconcile the defense of the primary author’s sovereignty with the assurance of user availability, MIT-SA is built upon two foundational pillars:",
-			pillars: [["Principle 1. Defense of Primary Author Intellectual Property", ["(a) Securing the Primary Author’s Absolute Initiative: Irrevocably reserving project governance and architectural decision-making authority to the primary author.", "(b) Prevention of IP Usurpation: Defending intellectual property against corporate free-riding, trademark and credit dilution, and external license contamination."]], ["Principle 2. Assurance of User Availability", ["(a) Protection from Enforcement by the Primary Author: Blocking the risk of the primary author retroactively and arbitrarily asserting rights to threaten users.", "(b) Preservation of Unfettered Freedom: Retaining the core MIT grant, \"To deal in the Software without restriction.\""]]],
+			title: "3. Core Principles & Power Dynamics",
+			lead: "MIT-SA is structured around two foundational principles designed to balance primary-author IP protection with durable user availability:",
+			pillars: [["Principle 1. Protection of the Primary Author’s IP", ["(a) Securing the Primary Author’s Absolute Initiative: Preserving decisive governance and directional authority for the primary author.", "(b) Preventing IP Usurpation: Guarding against free-riding and IP contamination by downstream commercial or third-party actors."]], ["Principle 2. Assurance of User Availability", ["(a) Protection from Enforcement by the Primary Author: Shielding users from arbitrary or retroactive rights enforcement by the primary author.", "(b) Preserving Core Usage Rights: Maintaining the MIT-derived permission \"To deal in the Software.\""]]],
 			powerTitle: "Underlying Power Dynamics",
-			hierarchyLead: "This license is designed upon the following explicit power hierarchy:",
+			hierarchyLead: "The architecture of MIT-SA reflects an explicit hierarchy of interests and risk:",
 			hierarchy: [
 				"Primary Author",
-				"End User",
-				"Secondary Author / Vendor (Threat)"
+				"User",
+				"Secondary Authors & Vendors = Threat"
 			],
-			hierarchyDesc: "Within this dynamic, the primary author and the end user share a symbiotic relationship of aligned interests. Conversely, intervening secondary authors and commercial vendors are explicitly positioned as \"potential threats\" capable of enclosing intellectual property into private monopolies or initiating legal action against users, and are therefore regulated by the license."
+			hierarchyDesc: "Within this framework, the primary author and end users occupy aligned positions, whereas intervening secondary authors and commercial vendors are explicitly modeled as structural threats—capable of appropriating value through free-riding, enclosing access, or suppressing user freedoms—and are therefore the primary targets of the license’s constraints."
 		},
 		s4: {
-			title: "4. Localization of License Contagion & Scope of Application",
-			lead: "Unlike classic copyleft, which seeks to indiscriminately propagate sharing obligations across an entire organizational codebase, MIT-SA is engineered to localize license contagion and deter unintended viral expansion.",
-			subs: [["Intended Units of Application", "MIT-SA is intended to be applied to self-contained units: distributed executable binaries, single-file HTML applications, or an entire project as a whole."], ["Non-Recommendation for Components & Shared Libraries", "Adopting MIT-SA for individual UI components or shared libraries is explicitly discouraged. Imposing reciprocal sharing obligations on fine-grained modules creates excessive legal risk and friction when combining dependencies. At the component or library tier, existing standards such as public domain dedications (Unlicense), MIT, or GPLv2 should be adopted."]]
+			title: "4. Containment of License Contagion & Intended Scope",
+			lead: "Unlike traditional copyleft regimes aimed at broad viral propagation, MIT-SA does not intend license contagion to spread outward and is designed to keep its reach as narrow as practicable.",
+			subs: [["Intended Units of Application", "MIT-SA is meant to be applied at the boundary of complete deliverables: distributed binaries, single-file HTML applications, or self-contained projects."], ["Not Recommended for Components or Libraries", "Applying MIT-SA to reusable components or shared libraries is explicitly discouraged, as reciprocal obligations at fine-grained dependency boundaries create unnecessary legal friction. For components and libraries, public domain dedications, standard MIT, or GPLv2 remain the appropriate choices."]]
 		},
 		s5: {
-			title: "5. Reverse Engineering Clauses & Protection of Rights",
-			lead: "MIT-SA’s legal stance toward binary analysis (reverse engineering) is logically constructed from the primary author’s licensing election and legal doctrine:",
-			subs: [["Primary Author Intent & Estoppel", "The moment the primary author selects an MIT-lineage license rather than \"All rights reserved,\" it is objectively self-evident that the author has no intention of initiating litigation over reverse engineering or code analysis."], ["Infringement Nature of Litigation by Secondary Authors", "Under MIT-SA jurisprudence, for an intervening secondary author or commercial vendor to file suit against end users over analysis or modification acts permitted by the primary author is construed as a wrongful act that directly infringes upon both the primary author’s licensing intent and the legitimate rights of users."]],
-			immunitiesTitle: "Defense Mechanisms Built into the License Text",
+			title: "5. Reverse Engineering Clause",
+			lead: "The standard MIT License neither grants an express right to reverse engineer nor prohibits downstream parties from imposing contractual or technical barriers to analysis. MIT-SA closes this gap by codifying analysis rights alongside statutory claim waivers and a covenant not to sue.",
+			subs: [["Filling the Gap in Standard MIT", "By explicitly enumerating inspection, decompilation, disassembly, and reverse engineering within the grant—and prohibiting licensors, contributors, and distributors from restricting those acts—MIT-SA converts an implicit expectation of openness into an enforceable legal baseline."], ["Preventing Suppression by Secondary Modifiers and Vendors", "The clause is engineered to ensure that secondary modifiers and commercial vendors cannot rely on contracts, Terms of Service, technical protection measures, or litigation to suppress analytical activities that the primary author has expressly permitted."]],
+			immunitiesTitle: "Operative Protections in the Clause",
 			immunities: [
-				"Waiver of Anti-Circumvention Claims: Complete waiver of claims under U.S. DMCA Section 1201 and equivalent international statutes (such as Article 30(1)(ii) of the Japanese Copyright Act).",
-				"Irrevocable Covenant Not to Sue: Grant of an irrevocable covenant not to sue any recipient who disassembles, decompiles, decrypts, or modifies the binary.",
-				"Invalidation of Terms of Service (TOS): Invalidation of any separate agreements, terms of service, or technical restriction measures that restrict a recipient’s rights to analyze or modify the software."
+				"Explicit Codification of Analysis Rights: Expressly grants the right to reverse engineer, decompile, and disassemble the Software, together with authorization to circumvent or decrypt restrictive measures.",
+				"Prohibition on Contractual & Technical Restrictions: Bars any licensor, contributor, or distributor from imposing contracts, Terms of Service, or technical measures that restrict inspection or reverse engineering.",
+				"DMCA Section 1201 Waiver & Covenant Not to Sue: Waives all claims under U.S. DMCA Section 1201 and equivalent statutory regimes, backed by an irrevocable covenant not to sue recipients exercising these rights."
 			]
 		},
 		s6: {
 			title: "6. Distribution Provisions",
 			paragraphs: [
-				"The distribution provisions are arguably where MIT-SA is stricter than the AGPL. Because the AGPL tied its disclosure obligations to \"modification,\" it triggered endless debates over what constitutes a derivative modification and invited free-riding. MIT-SA replaces this with a straightforward rule: if you distribute the software, you must provide a runnable binary.",
-				"At the same time, because live production environments typically operate as stateful \"pets\" with unreproducible configurations, the obligation to reproduce the production environment is explicitly disclaimed. The license contemplates providing a staging-grade environment, which imposes no undue burden on vendors within modern Infrastructure-as-Code (IaC) workflows.",
-				"Furthermore, while the license exempts vendors from \"nursing\" duties (such as hands-on user support), it deliberately rejects any disclaimer of maintenance responsibilities. MIT-SA disclaims warranties solely for \"the Software\" itself; it does not endorse unaccountability in a vendor's ongoing service delivery or operational infrastructure."
+				"The distribution regime is arguably where MIT-SA operates more strictly than the AGPL. Because the AGPL hinges its network disclosure obligation on \"modification,\" it has generated protracted disputes over what qualifies as a modification and left room for commercial free-riding. MIT-SA eliminates that ambiguity with a straightforward, modification-agnostic rule: regardless of whether the Software has been modified, for as long as its functionality is provided over a network, a self-hostable copy—in any form, whether source, intermediate, or executable binary—must be made freely accessible over that network.",
+				"At the same time, recognizing that live production environments are typically operated as stateful \"pets\" whose exact configurations cannot be faithfully reproduced, MIT-SA expressly excludes any obligation to reproduce the production environment. In practice, the requirement contemplates publishing staging-equivalent build artifacts—a deliverable that imposes minimal incremental burden on vendors operating under modern Infrastructure-as-Code (IaC) workflows.",
+				"Finally, while MIT-SA expressly exempts distributors from any obligation to provide support or documentation, it deliberately omits any disclaimer relieving vendors of their own maintenance responsibilities. The license’s warranty disclaimer applies solely to the Software itself and does not operate as a blanket waiver of vendor-side operational accountability."
 			]
 		},
 		s7: {
 			title: "7. Termination Clause",
 			subs: [
-				["Immediate Termination & Reversion to All Rights Reserved", "The termination clause is included as an explicit enforcement sanction so that the primary author can decisively reclaim exclusive control upon breach. Under MIT-SA v0.43-draft, any violation immediately terminates the MIT-SA license grant, automatically reverting the non-compliant distribution to All Rights Reserved (ARR) status and stripping the infringing party of license coverage."],
-				["Perpetual User-Rights Carve-Out & Adversarial User Model", "At the same time, an explicit carve-out is provided to permanently guarantee the baseline rights of all individuals in their capacity as end users. MIT-SA treats discrimination between compliant users and breaching parties as incompatible with the non-discrimination ethos of the Open Source Definition (OSD); accordingly, even a breaching party retains their fundamental rights as an end user. Rather than assuming idealized good-faith behavior, MIT-SA models the typical user as an adversarial actor and deliberately focuses on affirming and perpetually guaranteeing user freedoms even under self-interested or malicious intent."],
-				["Absence of a Cure Mechanism & Clean-Release Discipline", "Consistent with the original MIT License, MIT-SA contains no cure or reinstatement clause. Its underlying premise is that a non-compliant artifact remains fundamentally defective regardless of retroactive patching. Where a compliant release (v1.00) is followed by a non-compliant release (v1.01), MIT-SA does not seek to rehabilitate v1.01; instead, the defective release should be discarded outright and superseded by a cleanly distributed compliant release (v1.02)."]
+				["Conditionality & Immediate Per-Copy Termination", "Compliance with all license terms is established as a condition of the grant so that, upon breach, the primary author can enforce rights directly as copyright infringement rather than being confined to contract remedies. MIT-SA implements this on a per-copy basis: as to any non-compliant copy, all granted rights terminate automatically and immediately, reverting that copy to an unlicensed status except for the narrow user-rights carve-out."],
+				["Surviving User Rights & Protection of Adversarial Use", "Even where a copy is non-compliant, the clause preserves core end-user rights—specifically use, copying, and reverse engineering (together with the reverse engineering protections)—for any person holding that copy. MIT-SA views discriminating between breaching parties and compliant users as contrary to the non-discrimination philosophy of the Open Source Definition (OSD); accordingly, baseline user rights remain protected regardless of compliance status. Rather than assuming idealized good-faith users, MIT-SA anticipates users who conduct adversarial use or analysis from a vendor’s perspective and concentrates on safeguarding their rights within the scope of the license."],
+				["No Cure Provision & Clean Redistribution Discipline", "Unlike GPLv3, MIT-SA contains no cure or reinstatement clause (the original MIT License likewise lacks express termination or cure provisions), reflecting the position that a non-compliant copy should not be retroactively patched up. If a compliant release (v1.00) is followed by a non-compliant release (v1.01), MIT-SA does not treat v1.01 as curable; instead, v1.01 should be discarded and a fresh compliant release (v1.02) should be distributed anew from a compliant copy."]
 			]
 		}
 	},
 	ja: {
 		kicker: "知的財産・先端テック法務分析 · MIT-SA v0.43-draft",
-		title: "MIT-SAライセンスの法制構造と実務解説",
-		subtitle: "自己適用型MITライセンス（MIT-SA v0.43-draft）の構造分析：生成AI開発における成立背景、「ソースコード」の主観的漂流、基本原則と権力力学、感染性の局所化、リバースエンジニアリング条項、配布規定、および終了（Termination）条項について",
+		title: "MIT-SAライセンスの構造分析と実務解説",
+		subtitle: "MIT-SA（v0.43-draft）の法制構造と設計思想：VLM駆動開発における成立経緯、「ソースコード」のワークフロー依存性、基本原則と権力力学、感染性の最小化、リバース・エンジニアリング条項、配布規定、およびTermination条項の精査",
 		s1: {
 			title: "1. 基本概説と法的位置づけ",
-			beforeQuote: ["本稿はMIT-SA v0.43-draft版を対象とした解説です。自己適用型MITライセンス（SPDX規格正式名称: MIT-SA、またはLicenseRef-MIT-SA）は、伝統的な寛容型ライセンスであるMITライセンスを近代化し、Share-Alike（相互共有義務）を導入したライセンスです。実務的な位置づけとしては、「非OSS・商用囲い込み環境でも運用可能なAGPL相当の相互性ライセンス」と解釈するのが最も明快です。", "MITが持つ商用利用の自由度を維持しつつ、リバースエンジニアリング権の保証とネットワーク経由での稼働可能バイナリ供出義務を課すことで、原著者の主導権とエンドユーザーの可用性を担保します。"],
-			afterQuote: "知的財産の防衛的観点から、ライセンス条文自体の財産的著作権について「The author disclaims copyright to this license text.」（本ライセンス条文の著作権を放棄する）と明記しています。条文の財産権を明示的に放棄することで、ライセンス文自体の複製や配布を巡る著作権紛争・反訴リスクを完全に遮断しています。一方で著作者人格権を安易に放棄（waiver）していないのは、大陸法系（日本や欧州等）における著作者人格権の一身専属性（法的に放棄不能である原則）との整合性を保ちつつ、第三者による名義冒用や不当な帰属主張に対する最低限の防衛盾を確保するためです。"
+			beforeQuote: ["本稿は、MIT-SA（The MIT License - Self-Applying Variant）v0.43-draft版の構造と設計意図を解説するものである。MIT-SAは、伝統的なMITライセンスにShare-Alike（SA：相互共有）の要素を導入したうえで、現代の配布・運用形態に即して近代化したライセンスである。実務上の位置づけとしては、「非OSS領域でも運用可能なAGPL的ライセンス」と捉えるのが最も明快である。", "SPDX識別子としては、独自ライセンス形式である「LicenseRef-MIT-SA」を用いる。MIT由来の簡潔な枠組みをベースとしつつ、リバース・エンジニアリング権の明文化と、ネットワーク提供時におけるセルフホスト可能コピーの無償公開義務を組み合わせることで、原著者の主導権とユーザーの可用性の双方を担保している。"],
+			afterQuote: "知財防衛の観点から、ライセンス本文そのものについては「The author disclaims copyright to this license text.」と明記し、条文の著作権のみを放棄している。これにより、ライセンス条文の複製・添付に伴う著作権紛争リスクを遮断する一方、著作者人格権の不行使については意図的に規定を設けていない。"
 		},
 		s2: {
-			title: "2. 成り立ちと「ソースコード」の所在問題",
-			lead: "MIT-SAの成立は、AGPL等の古典的コピーレフト法理と、現代のVLM（Vision-Language Model）駆動型開発現場との間での深刻な構造的摩擦に起因しています。",
+			title: "2. 成り立ちと「ソースコード」の相対性",
+			lead: "MIT-SAの設計は、VLM（Vision-Language Model）駆動型のHTMLツール開発においてAGPLの採用を検討した際、現行のAGPL解釈との間に生じた構造的な不整合に端を発している。",
 			subs: [
-				["VLM駆動開発と唯一の信頼アンカー（HTML）", "当初の自己完結型Webツール開発では、VLMが単一のHTMLファイルを直接編集し、ブラウザ上で稼働するツールを生成していました。このとき、ブラウザで動作するHTMLそのものが唯一の信頼アンカー（Single Source of Truth）であり、客観的な「ソースコード」として機能していました。"],
-				["中間表現（Preact/JSX）の導入", "プロンプト容量および推論の限界に対処するため、コンポーネント指向の中間表現（Intermediate Representation: IR）としてPreactを採用。パイプラインは「VLM → Preact（中間表現） → 単一HTML（成果物ソフトウェア）」へと多層化しました。"],
-				["AGPLが引き起こした2つの構造的破綻", "このパイプライン変更に伴い、従来のAGPL解釈において「改変を行うための好ましい形式（ソースコード）」の定義がHTMLからPreactコードへと不当に移動しました。これにより以下の重大な矛盾が生じました："]
+				["当初のAGPL採用構想と唯一の信頼アンカーとしてのHTML", "原著者は当初、HTMLツールのライセンスとしてAGPLの採用を予定していた。初期のVLM駆動開発では、VLMがHTMLを直接編集する形態をとっており、生成・編集されるHTMLそのものが唯一の信頼アンカーであり、かつソースコードとして機能していた。"],
+				["中間表現としてのPreact導入と開発実態の乖離", "その後、VLMの性能上の限界を補うため、Preactを「中間表現」として導入し、「VLM → Preact → HTML」という多段工程へ移行した。この体制において、原著者はHTMLを生成する個別の.tsxソースコードには直接手を加えていない一方、周辺を支えるPreactの独自ツールチェーンは高度に作り込まれていた。"],
+				["AGPL解釈が引き起こした2つの問題", "上記の工程変化により、AGPL解釈上の「ソースコード」の所在がHTMLからPreact側へ移動した結果、以下の2つの問題が顕在化した。"]
 			],
-			fails: [["「ソースコード」の主観的漂流：", "単なる自動ビルド工程を一段挟んだだけで法的な「ソースコード」の所在が移動した事実は、現代の機械生成パラダイムにおいて「ソースコード」なる概念が客観的実体ではなく、主観的かつ脆弱な分類に過ぎないことを証明しました。"], ["無関係なツールチェーンの巻き上げ：", "AGPLの伝統的解釈は、本来の自己完結的信頼アンカーであるHTMLを「単なる中間バイナリ」とみなして軽視する一方で、HTMLツールとは直接機能的関連のない周辺のPreactビルド環境やツールチェーンのコードまで不当に徴発しようとしました。"]],
-			conclusion: "これにより「ソースコードの開示」をトリガーとするAGPLは破綻したと判断され、成果物バイナリとしての「the Software」そのものを基準とするMIT-SAが設計されました。"
+			fails: [["「ソースコード」のワークフロー依存性と相対性：", "作業工程を一段追加しただけで法的な「ソースコード」の所在が移動した事実は、現代の開発形態において「ソースコード」が絶対的・固定的な概念ではなく、ワークフローに依存する相対的な分類に過ぎないことの証左となった。"], ["HTMLのオブジェクトコード扱いと無関係なツールチェーンへの波及：", "従来のAGPL解釈は、本来の信頼アンカーであるHTMLコードをオブジェクトコード扱いする一方で、HTMLツール本体とは直接無関係なPreactの独自ツールチェーンまでもが対応ソース（Corresponding Source）の公開対象に含まれかねないリスクを生じさせた。"]],
+			conclusion: "これらを踏まえ、原著者はAGPLの採用を断念し、代替としてMITライセンスのヴァリアントであるMIT-SAを策定するに至った。"
 		},
 		s3: {
-			title: "3. 基本原則と権力力学",
-			lead: "MIT-SAは、原著者の主権防衛と利用者の可用性確保を両立するため、2つの原則的支柱に基づいて構築されています：",
-			pillars: [["原則1. 原著者の知的財産権の防護", ["(a) 原著者の絶対的主導権の確保：プロジェクトの統治権およびアーキテクチャの決定権を原著者に不可逆的に留保する。", "(b) 知財の簒奪防止：企業によるフリーライド、商標・信用の希釈、および外部ライセンス汚染から知財を防衛する。"]], ["原則2. ユーザーの可用性の確保", ["(a) 原著者による権利行使からの防護：原著者が後から恣意的に権利を振りかざし、利用者を脅かすリスクを遮断する。", "(b) 制限なき自由の保持：MITの核心である「To deal in the Software without restriction」（制限なくソフトウェアを取り扱う自由）を保持する。"]]],
-			powerTitle: "設計の根底にある権力力学",
-			hierarchyLead: "本ライセンスは、以下の明確な力学（権力ヒエラルキー）に基づき設計されています：",
+			title: "3. 基本原則と設計上の力学",
+			lead: "MIT-SAは、原著者の知財防衛とユーザーの可用性確保を両立させるため、以下の2つの基本原則を柱として構築されている。",
+			pillars: [["原則1. 原著者の知的財産権の防護", ["(a) 原著者の絶対的主導権の確保：ソフトウェアに関する最終的な主導権および統治上の優位性を原著者に留保する。", "(b) 知財の簒奪防止：第三者によるフリーライドや知財汚染から、原著者の知的財産を防護する。"]], ["原則2. ユーザーの可用性の確保", ["(a) 原著者からの権利行使からの防護：原著者自身による恣意的・事後的な権利行使から利用者を保護する。", "(b) 「To deal in the Software」の維持：ソフトウェアを取り扱うための基礎的な利用権能を確保する。"]]],
+			powerTitle: "設計の根底にある力学",
+			hierarchyLead: "本ライセンスの条文構造は、次の明確な力関係とリスク認識に基づいて設計されている。",
 			hierarchy: [
 				"原著者",
 				"ユーザー",
-				"第二著者・ベンダー（脅威）"
+				"第二著者・ベンダー ＝ 脅威"
 			],
-			hierarchyDesc: "この力学において、原著者とエンドユーザーは利害の一致する共生関係にあります。一方で、中間に介在する第二著者や商業ベンダーは、知財の私有化囲い込みや利用者に対する法的提訴を行い得る「潜在的脅威」として明確に位置づけられ、ライセンスによる統制を受けます。"
+			hierarchyDesc: "この構造のもとでは、原著者とユーザーは利害が調和する立場に置かれる一方、間に介在する第二著者やベンダーは、フリーライド、囲い込み、あるいはユーザーへの過度な制約・権利行使をもたらし得る「脅威」として位置づけられ、ライセンス上の規律の対象となる。"
 		},
 		s4: {
-			title: "4. ライセンス感染性の局所化と適用対象",
-			lead: "組織全体のコードベースへと無差別に共有義務を波及させようとする古典的コピーレフトとは異なり、MIT-SAはライセンス感染を局所化し、予期せぬ感染拡大を抑止する設計が施されています。",
-			subs: [["想定される適用単位", "MIT-SAは、配布される実行バイナリ、単一ファイル形式のHTMLアプリケーション、あるいはプロジェクト全体という完結した単位に対して付与されることを想定しています。"], ["コンポーネントおよび共有ライブラリへの適用非推奨", "MIT-SAを個別のUIコンポーネントや共通ライブラリに採用することは明確に非推奨とされています。粒度の細かいモジュールに共有義務を課すと、依存関係の結合時に過度な法務リスクと摩擦を生じさせるためです。コンポーネントやライブラリの階層では、パブリックドメイン（Unlicense）、MIT、あるいはGPLv2等の既存規格を採用すべきです。"]]
+			title: "4. ライセンス感染性の最小化と適用単位",
+			lead: "MIT-SAは、ライセンスの感染拡大を意図しておらず、その波及範囲を可能な限り最小限にとどめる設計を志向している。",
+			subs: [["想定される適用対象", "MIT-SAは、配布される実行バイナリ、単一HTMLアプリケーション、あるいは独立したプロジェクト全体といった完結性の高い単位に対して付与されることを前提としている。"], ["コンポーネントおよびライブラリへの非推奨", "一方で、再利用されるコンポーネントやライブラリにMIT-SAを採用することは非推奨とされる。細粒度の部品に相互共有条件を課すことは依存関係上の摩擦を招くため、これらにはパブリックドメイン、MIT、あるいはGPLv2を採用すべきである。"]]
 		},
 		s5: {
-			title: "5. リバース・エンジニアリング条項と権利保護",
-			lead: "バイナリ解析（リバースエンジニアリング）に対するMIT-SAの法的態度は、原著者の意思決定と法理に基づき論理的に組み立てられています：",
-			subs: [["原著者の意思と禁反言", "原著者が「All rights reserved（全権利保持）」ではなくMIT系統のライセンスを選択している時点で、リバースエンジニアリングやコード解析に対して訴訟を起こす意思がないことは客観的に自明です。"], ["第二著者による提訴の権利侵害性", "MIT-SAの法理では、原著者が容認している解析・改変行為に対して、中間に介在する第二著者や商業ベンダーがエンドユーザーを相手取って訴訟を提起することは、原著者の許諾意思およびユーザーの正当な権利の双方を直接侵害する不当行為と解釈されます。"]],
-			immunitiesTitle: "条文に組み込まれた防衛メカニズム",
+			title: "5. リバース・エンジニアリング条項",
+			lead: "標準的なMITライセンスには、リバース・エンジニアリングの明示的許諾や、利用規約・技術的制限によって解析を禁じる行為を制限する規定が存在しない。MIT-SAは、解析権の明文化に加えてDMCA第1201条等の請求権放棄および不提訴誓約を導入することで、この空白を補完している。",
+			subs: [["標準MITの法的空白の補完", "許諾範囲にリバース・エンジニアリング、逆コンパイル、逆アセンブルを明示的に含め、あわせて契約・利用規約・技術的制限による解析の阻害を禁止することで、解析行為の適法性を条文レベルで確立している。"], ["二次改変者・ベンダーによる解析封殺の抑止", "原著者が許諾している解析行為に対して、二次改変者やベンダーが利用規約、技術的保護手段、あるいは訴訟提起を用いて封殺することを許さない構造をとっている。"]],
+			immunitiesTitle: "条項に組み込まれた主な保護メカニズム",
 			immunities: [
-				"技術的保護手段の回避禁止請求権の放棄：米DMCA 1201条および各国の同等法規（日本著作権法30条1項2号等）に基づく請求権を完全放棄。",
-				"取消不能な不提訴誓約（Covenant Not to Sue）：バイナリを逆アセンブル、逆コンパイル、復号、または改変した受領者に対し、取消不能な不提訴誓約を付与。",
-				"利用規約（TOS）の無効化：個別契約、利用規約、または技術的制限手段によって受領者の解析・改変の権利を制限することを無効化。"
+				"解析権および制限解除の明示的許諾：リバース・エンジニアリング、逆コンパイル、逆アセンブルの権利と、技術的制限を回避・復号する権限を明文化。",
+				"契約・利用規約・技術的制限の禁止：ライセンサー、コントリビューター、および配布者が、契約、利用規約、または技術的手段により解析を制限することを禁止。",
+				"DMCA第1201条等の請求権放棄と不提訴誓約：米国DMCA第1201条および各国の同等法規に基づく請求権を放棄し、解析権を行使する受領者に対する取消不能な不提訴誓約を付与。"
 			]
 		},
 		s6: {
 			title: "6. 配布規定",
 			paragraphs: [
-				"MIT-SAにおいて、おそらくAGPLよりも厳格に作用するのがこの配布規定です。AGPLは「改変」を開示のトリガーとしたため、改変の定義を巡る不毛な論争やフリーライドを招きました。そこでMIT-SAは、「配布を行う以上は、稼働可能なバイナリを供出する」という単純明快なルールを採用しています。",
-				"一方で、本番環境は固有の状態を持つ「ペット（Pet）運用」であることが常態であり、外部での再現性を確保できないため、本番環境の再現義務は明確に免責されています。具体的にはステージング環境水準の供出を想定しており、IaC（Infrastructure as Code）が普及した現代において、これはベンダーの過度な負担にはならないと整理されています。",
-				"また、ライセンス上はベンダーによるユーザーへの個別サポート等の「介護」を免責する一方、保守（maintenance）に関する免責は意図的に却下されています。MIT-SAが免責しているのはあくまで「the Software」自体の保証に過ぎず、ベンダーが提供するサービスやシステム運用における無責任を肯定するものではありません。"
+				"MIT-SAがAGPLよりも厳格に作用する中核領域が、この配布規定である。AGPLはソース開示のトリガーを「改変」に置いた結果、何が改変に該当するかを巡る不毛な解釈論争を招き、フリーライドの余地を生んだ。これに対しMIT-SAは、改変の有無を問わず「ネットワーク越しに機能を提供する間は、セルフホスト可能なコピー（ソース、中間表現、実行バイナリなど形式不問）を無償公開せよ」という単純明快なルールを採用している。",
+				"一方で、本番環境は固有の状態や構成を抱えるペット（PET）運用であることが一般的であり、外部での完全な再現性を担保することは現実的でないため、本番環境の再現義務は明確に除外されている。実務上はステージング環境相当のビルド成果物の公開を想定しており、IaC（Infrastructure as Code）を前提とする現代の開発・運用体制においては、ベンダーに過度な負担を強いるものではないと整理されている。",
+				"また、MIT-SAはサポートやドキュメントの提供義務を明示的に免除しているものの、ベンダー自身が負うメンテナンス（maintenance）責任まで免責する規定は意図的に置いていない。ライセンスによる無保証条項はあくまでソフトウェア本体に係るものであり、サービス提供者の運用・保守責任を免除する趣旨ではない。"
 			]
 		},
 		s7: {
 			title: "7. Termination（終了）条項",
 			subs: [
-				["違反時の即時終了とARR（All Rights Reserved）化", "Termination条項は、ライセンス違反時の明確な制裁を規定することで、原著者が確実に権利を差し押さえ、排他的支配を回復するために導入されています。MIT-SA v0.43-draftでは、違反が発生した時点で直ちにMIT-SAによる許諾を終了（Terminate）させ、当該違反配布物をARR（All Rights Reserved）状態へと移行させることで、原著者による権利行使を実効化しています。"],
-				["エンドユーザー権利の恒久保証と悪意あるユーザー前提の設計", "もっとも、すべての利用者が「ユーザー」として享受すべき基本的権利を恒久的に担保するため、終了効力には明確な例外規定が設けられています。MIT-SAの法理では、違反者と善良なユーザーを差別すること自体がOSD（Open Source Definition）の無差別原則に反すると整理されており、たとえ違反者であっても、一人のユーザーとしての権利は保証されるべきとされます。さらにMIT-SAは、一般的なユーザーを理想的な善意の存在ではなく「悪意をもって行動し得る存在」として想定しており、ユーザーの悪意や利己的利用を前提としたうえで、その自由をいかに肯定し恒久的に保証するかに設計の主眼を置いています。"],
-				["回復条項の不採用とクリーンな再配布による是正", "オリジナルのMITライセンスと同様に、MIT-SAには違反状態を事後的に治癒・回復させる回復（Cure）条項は存在しません。一度瑕疵を帯びた配布物は、後からどれほど取り繕っても本質的に不正なままであるという立場に基づくためです。したがって、正規版v1.00の後に不正なv1.01が配布された場合、MIT-SAはv1.01の回復を認めずこれを完全に破棄させ、改めて正規のv1.02を配布することによって是正すべきものと位置づけています。"]
+				["遵守の条件化と違反コピー単位での即時自動終了", "Termination条項は、ライセンス遵守を許諾の条件（condition）とし、違反時に許諾を終了させることで、原著者が単なる契約違反ではなく著作権侵害として確実に権利行使できる体制を整えるために追加されている。MIT-SAでは、違反が生じたコピー単位で直ちに許諾を自動終了させ、例外として残存する権利を除き無許諾状態へと戻すことで、この実効性を確保している。"],
+				["ユーザー権利の存続例外と敵対的利用の想定", "ただし、違反コピーの保有者に対しても、一人のユーザーとしての基本的権利（使用・複製・リバース・エンジニアリングおよび関連保護）は存続する旨の例外規定が設けられている。MIT-SAは、違反者と善良なユーザーを差別すること自体がOSD（Open Source Definition）の哲学に反するとの立場をとり、たとえ違反者であってもユーザーとしての権利は保証されるべきであると整理している。さらに本ライセンスは善意のユーザーのみを前提とせず、ベンダー側から見て敵対的な利用・解析を行うユーザーをも想定したうえで、ライセンスの範囲内でその権利を保護することに注力している。"],
+				["回復条項の不採用とクリーンな再配布の原則", "MIT-SAにはGPLv3のような回復（Cure）条項は存在しない（なお、オリジナルMITにも終了・回復条項の明文自体が存在しない）。これは、一度違反状態に陥ったコピーを事後的に取り繕うべきではないという考え方に基づく。たとえば正規のv1.00から不正なv1.01が生じた場合、v1.01を事後回復させるのではなく破棄し、正規のコピーから改めて正規のv1.02を配布（distribute）させることが求められる。"]
 			]
 		}
 	}
 };
-var renderSubs = (subs) => subs.map(([h, p]) =>  a($, { children: [ a("h3", { children: h }),  a("p", { children: p })] }, h));
+var renderSubs = (subs) => subs.flatMap(([h, p]) => [ a("h3", { children: h }, h),  a("p", { children: p }, `${h}-p`)]);
 function ExplainMitSa() {
 	const [lang, setLang] = d("en");
 	const t = CONTENT[lang];
 	return  a("div", {
 		class: "explain-mitsa",
+		lang,
 		children: [
 			 a("style", { children: PAGE_CSS }),
 			 a("div", {
@@ -659,6 +695,7 @@ function ExplainMitSa() {
 				}),  a("div", {
 					class: "lang-toggle",
 					children: LANGS.map(([code, label]) =>  a("button", {
+						type: "button",
 						class: lang === code ? "lang-btn active" : "lang-btn",
 						onClick: () => setLang(code),
 						children: label
@@ -777,8 +814,7 @@ function ExplainMitSa() {
 		]
 	});
 }
-var container = document.getElementById("app");
-if (container) Q(k$1(ExplainMitSa, null), container);</script>
+Q(k$1(ExplainMitSa, null), document.getElementById("app"));</script>
     <style>body {
   margin: 0;
   padding: 0;
