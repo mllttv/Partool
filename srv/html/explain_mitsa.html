@@ -545,12 +545,12 @@ body { background-color: #d8e4f0; color: #1e293b; }
 var LANGS = [["en", "English"], ["ja", "日本語"]];
 var CONTENT = {
 	en: {
-		kicker: "Intellectual Property & Technology Law Analysis · MIT-SA v0.43-draft",
+		kicker: "Intellectual Property & Technology Law Analysis · MIT-SA v0.45.0",
 		title: "Structural Analysis of the MIT-SA License",
-		subtitle: "An analytical commentary on The MIT License - Self-Applying Variant (MIT-SA v0.43-draft): its genesis in VLM-driven development, the workflow-dependent relativity of \"source code,\" core principles and power dynamics, containment of license contagion, reverse engineering safeguards, network distribution mandates, and per-copy termination mechanics.",
+		subtitle: "An analytical commentary on The MIT License - Self-Applying Variant (MIT-SA v0.45.0): its genesis in VLM-driven development, the workflow-dependent relativity of \"source code,\" core principles and power dynamics, containment of license contagion, reverse engineering safeguards, network distribution mandates, and per-copy termination mechanics.",
 		s1: {
 			title: "1. Overview & Legal Positioning",
-			beforeQuote: ["This commentary examines MIT-SA v0.43-draft (The MIT License - Self-Applying Variant). Conceptually, MIT-SA introduces Share-Alike (SA) reciprocity into the classic MIT License while modernizing its operative terms. From a practical licensing perspective, it is best understood as an AGPL-like reciprocal license that remains operable in non-OSS distribution contexts.", "Its SPDX identifier is expressed using the custom license format: LicenseRef-MIT-SA. While retaining an MIT-derived baseline, MIT-SA combines explicit reverse engineering protections with format-agnostic self-hosting distribution requirements to preserve both the primary author’s strategic control and end-user availability."],
+			beforeQuote: ["This commentary examines MIT-SA v0.45.0 (The MIT License - Self-Applying Variant). Conceptually, MIT-SA introduces Share-Alike (SA) reciprocity into the classic MIT License while modernizing its operative terms. From a practical licensing perspective, it is best understood as an AGPL-like reciprocal license that remains operable in non-OSS distribution contexts.", "Its SPDX identifier is expressed using the custom license format: LicenseRef-MIT-SA. While retaining an MIT-derived baseline, MIT-SA combines explicit reverse engineering protections with format-agnostic self-hosting distribution requirements to preserve both the primary author’s strategic control and end-user availability."],
 			afterQuote: "From an IP defense standpoint, the license text itself carries the statement: \"The author disclaims copyright to this license text.\" By disclaiming copyright strictly as to the text of the license, the author mitigates copyright-based friction or retaliatory claims over reproducing and attaching the license wording. At the same time, the license deliberately does not stipulate a non-exercise or waiver of moral rights."
 		},
 		s2: {
@@ -590,7 +590,7 @@ var CONTENT = {
 			immunities: [
 				"Explicit Codification of Analysis Rights: Expressly grants the right to reverse engineer, decompile, and disassemble the Software, together with authorization to circumvent or decrypt restrictive measures.",
 				"Prohibition on Contractual & Technical Restrictions: Bars any licensor, contributor, or distributor from imposing contracts, Terms of Service, or technical measures that restrict inspection or reverse engineering.",
-				"DMCA Section 1201 Waiver & Covenant Not to Sue: Waives all claims under U.S. DMCA Section 1201 and equivalent statutory regimes, backed by an irrevocable covenant not to sue recipients exercising these rights."
+				"DMCA Section 1201 Waiver & Covenant Not to Sue: Waives all claims under U.S. DMCA Section 1201 and equivalent statutory regimes, backed by a covenant not to sue recipients exercising these rights."
 			]
 		},
 		s6: {
@@ -605,18 +605,18 @@ var CONTENT = {
 			title: "7. Termination Clause",
 			subs: [
 				["Conditionality & Immediate Per-Copy Termination", "Compliance with all license terms is established as a condition of the grant so that, upon breach, the primary author can enforce rights directly as copyright infringement rather than being confined to contract remedies. MIT-SA implements this on a per-copy basis: as to any non-compliant copy, all granted rights terminate automatically and immediately, reverting that copy to an unlicensed status except for the narrow user-rights carve-out."],
-				["Surviving User Rights & Protection of Adversarial Use", "Even where a copy is non-compliant, the clause preserves core end-user rights—specifically use, copying, and reverse engineering (together with the reverse engineering protections)—for any person holding that copy. MIT-SA views discriminating between breaching parties and compliant users as contrary to the non-discrimination philosophy of the Open Source Definition (OSD); accordingly, baseline user rights remain protected regardless of compliance status. Rather than assuming idealized good-faith users, MIT-SA anticipates users who conduct adversarial use or analysis from a vendor’s perspective and concentrates on safeguarding their rights within the scope of the license."],
+				["Adversarial Use & User-Rights Protection", "Rather than assuming idealized good-faith users, MIT-SA anticipates users who conduct adversarial use or analysis from a vendor’s perspective and concentrates on safeguarding their rights within the scope of the license."],
 				["No Cure Provision & Clean Redistribution Discipline", "Unlike GPLv3, MIT-SA contains no cure or reinstatement clause (the original MIT License likewise lacks express termination or cure provisions), reflecting the position that a non-compliant copy should not be retroactively patched up. If a compliant release (v1.00) is followed by a non-compliant release (v1.01), MIT-SA does not treat v1.01 as curable; instead, v1.01 should be discarded and a fresh compliant release (v1.02) should be distributed anew from a compliant copy."]
 			]
 		}
 	},
 	ja: {
-		kicker: "知的財産・先端テック法務分析 · MIT-SA v0.43-draft",
+		kicker: "知的財産・先端テック法務分析 · MIT-SA v0.45.0",
 		title: "MIT-SAライセンスの構造分析と実務解説",
-		subtitle: "MIT-SA（v0.43-draft）の法制構造と設計思想：VLM駆動開発における成立経緯、「ソースコード」のワークフロー依存性、基本原則と権力力学、感染性の最小化、リバース・エンジニアリング条項、配布規定、およびTermination条項の精査",
+		subtitle: "MIT-SA（v0.45.0）の法制構造と設計思想：VLM駆動開発における成立経緯、「ソースコード」のワークフロー依存性、基本原則と権力力学、感染性の最小化、リバース・エンジニアリング条項、配布規定、およびTermination条項の精査",
 		s1: {
 			title: "1. 基本概説と法的位置づけ",
-			beforeQuote: ["本稿は、MIT-SA（The MIT License - Self-Applying Variant）v0.43-draft版の構造と設計意図を解説するものである。MIT-SAは、伝統的なMITライセンスにShare-Alike（SA：相互共有）の要素を導入したうえで、現代の配布・運用形態に即して近代化したライセンスである。実務上の位置づけとしては、「非OSS領域でも運用可能なAGPL的ライセンス」と捉えるのが最も明快である。", "SPDX識別子としては、独自ライセンス形式である「LicenseRef-MIT-SA」を用いる。MIT由来の簡潔な枠組みをベースとしつつ、リバース・エンジニアリング権の明文化と、ネットワーク提供時におけるセルフホスト可能コピーの無償公開義務を組み合わせることで、原著者の主導権とユーザーの可用性の双方を担保している。"],
+			beforeQuote: ["本稿は、MIT-SA（The MIT License - Self-Applying Variant）v0.45.0版の構造と設計意図を解説するものである。MIT-SAは、伝統的なMITライセンスにShare-Alike（SA：相互共有）の要素を導入したうえで、現代の配布・運用形態に即して近代化したライセンスである。実務上の位置づけとしては、「非OSS領域でも運用可能なAGPL的ライセンス」と捉えるのが最も明快である。", "SPDX識別子としては、独自ライセンス形式である「LicenseRef-MIT-SA」を用いる。MIT由来の簡潔な枠組みをベースとしつつ、リバース・エンジニアリング権の明文化と、ネットワーク提供時におけるセルフホスト可能コピーの無償公開義務を組み合わせることで、原著者の主導権とユーザーの可用性の双方を担保している。"],
 			afterQuote: "知財防衛の観点から、ライセンス本文そのものについては「The author disclaims copyright to this license text.」と明記し、条文の著作権のみを放棄している。これにより、ライセンス条文の複製・添付に伴う著作権紛争リスクを遮断する一方、著作者人格権の不行使については意図的に規定を設けていない。"
 		},
 		s2: {
@@ -656,7 +656,7 @@ var CONTENT = {
 			immunities: [
 				"解析権および制限解除の明示的許諾：リバース・エンジニアリング、逆コンパイル、逆アセンブルの権利と、技術的制限を回避・復号する権限を明文化。",
 				"契約・利用規約・技術的制限の禁止：ライセンサー、コントリビューター、および配布者が、契約、利用規約、または技術的手段により解析を制限することを禁止。",
-				"DMCA第1201条等の請求権放棄と不提訴誓約：米国DMCA第1201条および各国の同等法規に基づく請求権を放棄し、解析権を行使する受領者に対する取消不能な不提訴誓約を付与。"
+				"DMCA第1201条等の請求権放棄と不提訴誓約：米国DMCA第1201条および各国の同等法規に基づく請求権を放棄し、解析権を行使する受領者に対する不提訴誓約を付与。"
 			]
 		},
 		s6: {
@@ -671,7 +671,7 @@ var CONTENT = {
 			title: "7. Termination（終了）条項",
 			subs: [
 				["遵守の条件化と違反コピー単位での即時自動終了", "Termination条項は、ライセンス遵守を許諾の条件（condition）とし、違反時に許諾を終了させることで、原著者が単なる契約違反ではなく著作権侵害として確実に権利行使できる体制を整えるために追加されている。MIT-SAでは、違反が生じたコピー単位で直ちに許諾を自動終了させ、例外として残存する権利を除き無許諾状態へと戻すことで、この実効性を確保している。"],
-				["ユーザー権利の存続例外と敵対的利用の想定", "ただし、違反コピーの保有者に対しても、一人のユーザーとしての基本的権利（使用・複製・リバース・エンジニアリングおよび関連保護）は存続する旨の例外規定が設けられている。MIT-SAは、違反者と善良なユーザーを差別すること自体がOSD（Open Source Definition）の哲学に反するとの立場をとり、たとえ違反者であってもユーザーとしての権利は保証されるべきであると整理している。さらに本ライセンスは善意のユーザーのみを前提とせず、ベンダー側から見て敵対的な利用・解析を行うユーザーをも想定したうえで、ライセンスの範囲内でその権利を保護することに注力している。"],
+				["敵対的利用の想定とユーザー権利の保護", "本ライセンスは善意のユーザーのみを前提とせず、ベンダー側から見て敵対的な利用・解析を行うユーザーをも想定したうえで、ライセンスの範囲内でその権利を保護することに注力している。"],
 				["回復条項の不採用とクリーンな再配布の原則", "MIT-SAにはGPLv3のような回復（Cure）条項は存在しない（なお、オリジナルMITにも終了・回復条項の明文自体が存在しない）。これは、一度違反状態に陥ったコピーを事後的に取り繕うべきではないという考え方に基づく。たとえば正規のv1.00から不正なv1.01が生じた場合、v1.01を事後回復させるのではなく破棄し、正規のコピーから改めて正規のv1.02を配布（distribute）させることが求められる。"]
 			]
 		}

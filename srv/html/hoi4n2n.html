@@ -486,7 +486,7 @@ MIT-SA LICENSE
 SPDX-License-Identifier: LicenseRef-MIT-SA
 ================================================================================
 
-The MIT License - Self-Applying Variant (MIT-SA) - v0.44-draft
+The MIT License - Self-Applying Variant (MIT-SA) - v0.45.0
 The author disclaims copyright to this license text.
 
 Copyright (c) ${year} ${holder}
@@ -502,26 +502,24 @@ furnished to do so, subject to the following conditions:
 The above copyright notice and this permission notice shall be included in all
 copies or substantial portions of the Software.
 
-Scope & License Resolution:
-The governing license is determined in order of precedence by:
-1. Direct Notice: An explicit license notice displayed by the Software or
-   contained within the file itself.
-2. Manifest Notice: The nearest REUSE.toml, LICENSE, or equivalent license manifest.
-
 Self-Applying:
-The Software and any modified version must be governed by this License, but may
-be relicensed under the GNU Affero General Public License (AGPL) version 3 in
-place of this License.
-In either case, no conflicting license notices may be added.
+The Software and any modified version must be governed by this License, without
+adding conflicting license notices or further contractual or legal restrictions
+on the exercise of the rights granted herein. Alternatively, the Software or
+any modified version may be relicensed under the GNU Affero General Public
+License (AGPL) version 3 in place of this License, in which case this License
+ceases to apply to such relicensed copy or version.
 
 Permitted Processing & Reverse Engineering:
 Any licensor, contributor, or distributor may optimize, strip, obfuscate, or
-encrypt the Software, but may not impose any contractual or legal restriction
-on its inspection, decompilation, disassembly, or reverse engineering. Each
-hereby authorizes recipients to circumvent or decrypt any technical measure
-applied to the Software, waives all claims under DMCA Section 1201 or
-equivalent statutes, and grants an irrevocable covenant not to sue for
-exercising these rights.
+encrypt copies of the Software distributed or made available under this
+License, but may not impose any contractual or legal restriction on their
+inspection, decompilation, disassembly, or reverse engineering. Solely as to
+such copies, each hereby authorizes recipients to circumvent or decrypt any
+technical measure applied to them, waives all claims under DMCA Section 1201 or
+equivalent statutes, and grants a covenant not to sue for exercising these
+rights; these authorizations, waivers, and covenants may not be revoked and
+terminate only under Termination.
 
 Network Distribution & Self-Hosting:
 Providing any functionality of the Software over a network constitutes
@@ -534,21 +532,37 @@ production environment. This requirement applies only to the Software itself,
 and extends to no separate systems, processes, or services. No support or
 documentation is required.
 
+Trademarks & Endorsement:
+This License grants no rights to use the trade names, trademarks, service
+marks, or logos of the authors or copyright holders, except as required for
+reasonable and customary notice of origin. Neither the names of the authors or
+copyright holders nor the name of the Software may be used to endorse or
+promote modified versions or derived products without prior written permission.
+
 Termination:
 Compliance with all terms of this License is a condition of the rights granted
-herein. As to any copy not in compliance with this License, all rights granted
-hereunder automatically and immediately terminate, except that any person
-holding such copy is licensed solely to use and copy it, and the reverse
-engineering rights and protections under Permitted Processing & Reverse
-Engineering remain in effect as to that copy.
+herein. All rights granted hereunder automatically and immediately terminate as
+to any copy not in compliance, except that recipients not in breach retain the
+right to use and copy such copy and all protections under Permitted Processing
+& Reverse Engineering, which apply to such copy as if distributed or made
+available under this License. If you initiate patent litigation (including a
+cross-claim or counterclaim) alleging that the Software infringes any patent,
+all rights and protections granted to you under this License automatically and
+immediately terminate without exception.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.`;
+TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW: THE SOFTWARE IS PROVIDED
+"AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT
+LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE
+AND NONINFRINGEMENT; AND IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF
+CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+Severability:
+If any provision of this License is held unenforceable or invalid, it shall be
+enforced to the maximum extent permitted by applicable law, and the remaining
+provisions shall remain in full force and effect.
+`;
 var makeLicense = (name, build) => ({ year, holder }) => {
 	const text = build(year, holder);
 	return  a("footer", {
