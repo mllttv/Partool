@@ -486,7 +486,7 @@ MIT-SA LICENSE
 SPDX-License-Identifier: LicenseRef-MIT-SA
 ================================================================================
 
-The MIT License - Self-Applying Variant (MIT-SA) - v0.54.0
+The MIT License - Self-Applying Variant (MIT-SA) - v0.55.0
 The author disclaims copyright to this license text.
 
 Copyright (c) ${year} ${holder}
@@ -527,28 +527,30 @@ decryption keys, kill switches, or similar technical restrictions on use of the
 Software (excluding optional authentication, user-controlled keys, or separate
 services not used to restrict such use). If you provide any functionality of
 the Software or a modified version to users over a network, solely while doing
-so you must make a Standalone Copy accessible to those users over that network
-at no charge under this License. If you distribute or otherwise make available a
-copy hereunder that conditions its functionality on any such technical
-restriction, you must also make a Standalone Copy available to its recipients
-at no charge under this License by at least an equally accessible means. These
-obligations apply only to that version—not the production environment or
-separate systems, processes, or services—and require no support, documentation,
-or reproduction of that environment.
+so you must make a Standalone Copy available to those users at no charge under
+this License by at least an equally accessible means. If you distribute or
+otherwise make available a copy hereunder that conditions its functionality on
+any such technical restriction, you must also make a Standalone Copy available
+to its recipients at no charge under this License by at least an equally
+accessible means. These obligations apply only to that version—not the
+production environment or separate systems, processes, or services—and require
+no support, documentation, or reproduction of that environment.
 
-Patents, Trademarks & Endorsement:
-This License grants no patent license, express or implied, and no rights to use
-the authors' or copyright holders' trade names, trademarks, service marks, or
-logos, except as required for reasonable and customary notice of origin. Without
-prior written permission, no copy, modified version, distribution, service, or
-derived product may be presented as official or imply endorsement by or
-affiliation with the authors or copyright holders.
+Trademarks & Endorsement:
+This License grants no rights to use the authors' or copyright holders' trade
+names, trademarks, service marks, or logos, except as required for reasonable
+and customary notice of origin. Without prior written permission, no copy,
+modified version, distribution, service, or derived product may be presented as
+official or imply endorsement by or affiliation with the authors or copyright
+holders.
 
 Termination:
 Compliance with all terms is a condition of the rights granted herein. All
 rights hereunder automatically and immediately terminate as to any non-compliant
 copy or network offering, except that non-breaching recipients of a copy retain
 the right to use and copy it.
+
+Patent Litigation Termination:
 All rights granted to you and your Affiliates by a licensor hereunder
 automatically terminate, without exception, as of the filing date of any patent
 litigation (including a cross-claim or counterclaim) alleging that the Software
@@ -560,10 +562,8 @@ licensed with enforcement rights, by you or an Affiliate for litigation or
 patent assertion, or with a retained financial interest in such assertion.
 "Affiliate" means any person or entity directly or indirectly controlling,
 controlled by, or under common control with you via at least 50% ownership or
-voting power, or the power to direct management. Patent-litigation termination
-does not affect the direct licenses of non-Affiliate recipients, and the
-warranty disclaimer, limitation of liability, indemnification, and severability
-provisions survive any termination.
+voting power, or the power to direct management. Such termination does not
+affect the direct licenses of non-Affiliate recipients.
 
 TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW:
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
@@ -581,9 +581,11 @@ recipient or user only on your own behalf and sole responsibility, and by doing
 so you contractually agree to indemnify, defend, and hold harmless its other
 licensors and authors from any claims or liability arising therefrom.
 
-Severability:
-If any provision is invalid or unenforceable, it shall be enforced to the
-maximum extent permitted by applicable law, and the others remain in full force.
+Survival & Severability:
+The warranty disclaimer, limitation of liability, indemnification, and
+severability provisions survive any termination under this License. If any
+provision is invalid or unenforceable, it shall be enforced to the maximum
+extent permitted by applicable law, and the others remain in full force.
 `;
 var makeLicense = (name, build) => ({ year, holder }) => {
 	const text = build(year, holder);
